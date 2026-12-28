@@ -120,6 +120,15 @@ Version 0.5.0 is under development.
 - Original AURA icon fallback
 - Local icon storage without external API requirements
 
+### Smart Dock
+
+- Automatic running application detection
+- Temporary dock entries for running applications
+- Persistent pinned applications
+- Background application enumeration
+- Automatic removal of closed temporary applications
+- Running application state tracking
+
 ## Installation
 
 Download the latest available build from:
@@ -247,6 +256,7 @@ Samir Rai
 
 AURA is an independent Windows customization project.
 It is not affiliated with Apple or Microsoft.
+
 
 
 

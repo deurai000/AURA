@@ -37,6 +37,12 @@ All notable changes to AURA are documented here.
 - Event-driven application monitoring
 - Debounced window notifications
 - Running application diagnostic project
+- Smart Dock synchronization
+- Temporary running application entries
+- Observable running application state
+- Pinned-only configuration persistence
+- Asynchronous running application refresh
+- Native window activation service
 
 ## [0.4.0]
 
@@ -136,6 +142,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 

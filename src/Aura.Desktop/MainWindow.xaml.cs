@@ -1,4 +1,5 @@
-﻿using System.Windows.Media;
+﻿using Aura.Desktop.Applications.Services;
+using System.Windows.Media;
 using System.Windows.Input;
 using System;
 using System.IO;
@@ -32,6 +33,7 @@ public partial class MainWindow : Window
         object sender,
         RoutedEventArgs e)
     {
+        InitializeSmartDock();
         PositionDock();
 
         SystemParameters.StaticPropertyChanged +=
@@ -167,6 +169,7 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        DisposeSmartDock();
         SystemParameters.StaticPropertyChanged -=
             SystemParameters_Changed;
 
@@ -288,6 +291,84 @@ public partial class MainWindow : Window
         if (sender is Button button)
             button.ClearValue(Control.BackgroundProperty);
     }
+
+    private RunningApplicationMonitor? _runningMonitor;
+    private bool _refreshingRunningApps;
+    private bool _runningRefreshPending;
+    private bool _smartDockClosed;
+
+    private void InitializeSmartDock()
+    {
+        if (_runningMonitor is not null)
+            return;
+
+        _runningMonitor =
+            new RunningApplicationMonitor(Dispatcher);
+
+        _runningMonitor.ApplicationsChanged +=
+            RefreshRunningApplications;
+
+        _runningMonitor.Start();
+
+        RefreshRunningApplications();
+    }
+
+    private async void RefreshRunningApplications()
+    {
+        if (_smartDockClosed)
+            return;
+
+        if (_refreshingRunningApps)
+        {
+            _runningRefreshPending = true;
+            return;
+        }
+
+        _refreshingRunningApps = true;
+
+        try
+        {
+            do
+            {
+                _runningRefreshPending = false;
+
+                var applications =
+                    await System.Threading.Tasks.Task.Run(
+                        RunningApplicationService.Discover);
+
+                if (_smartDockClosed)
+                    return;
+
+                SmartDockService.Synchronize(
+                    _dock.Items,
+                    applications);
+
+            } while (_runningRefreshPending);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(ex);
+        }
+        finally
+        {
+            _refreshingRunningApps = false;
+        }
+    }
+
+    private void DisposeSmartDock()
+    {
+        _smartDockClosed = true;
+
+        if (_runningMonitor is null)
+            return;
+
+        _runningMonitor.ApplicationsChanged -=
+            RefreshRunningApplications;
+
+        _runningMonitor.Dispose();
+        _runningMonitor = null;
+    }
 }
+
 
 

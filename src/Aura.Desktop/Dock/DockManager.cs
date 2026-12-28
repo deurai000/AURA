@@ -102,7 +102,7 @@ public sealed class DockManager
     {
         var configuration = new DockConfiguration
         {
-            Items = Items.Select(item =>
+            Items = Items.Where(item => item.IsPinned).Select(item =>
                 new DockItemConfig
                 {
                     Id = item.Id,
@@ -173,5 +173,6 @@ public sealed class DockManager
         });
     }
 }
+
 
 
