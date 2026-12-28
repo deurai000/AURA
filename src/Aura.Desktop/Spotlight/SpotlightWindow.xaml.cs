@@ -18,7 +18,7 @@ public partial class SpotlightWindow : Window
 {
     private static readonly ApplicationCatalog Catalog = new();
 
-    private static bool _catalogLoaded;
+    
     private bool _ready;
     private bool _closed;
     private CancellationTokenSource? _searchCancellation;
@@ -36,11 +36,7 @@ public partial class SpotlightWindow : Window
 
         try
         {
-            if (!_catalogLoaded)
-            {
-                await Catalog.RefreshAsync();
-                _catalogLoaded = true;
-            }
+            await Catalog.RefreshIfNeededAsync();
 
             if (_closed)
                 return;
@@ -252,6 +248,12 @@ public partial class SpotlightWindow : Window
                 default:
 
                     LauncherService.Launch(result.Target);
+
+                    if (result.Type == SpotlightResultType.Application)
+                    {
+                        ApplicationUsageService.RecordLaunch(
+                            result.Target);
+                    }
                     break;
             }
 
@@ -289,5 +291,6 @@ public partial class SpotlightWindow : Window
         base.OnClosed(e);
     }
 }
+
 
 

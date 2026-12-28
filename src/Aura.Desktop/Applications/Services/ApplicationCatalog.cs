@@ -5,18 +5,24 @@ using System.Threading;
 using System.Threading.Tasks;
 using Aura.Desktop.Applications.Models;
 using Aura.Desktop.Applications.Providers;
+using Aura.Desktop.Spotlight.Services;
 
 namespace Aura.Desktop.Applications.Services;
 
 public sealed class ApplicationCatalog
 {
-    private readonly List<IApplicationProvider> _providers = new()
-    {
-        new StartMenuProvider()
-    };
+    private readonly List<IApplicationProvider> _providers =
+        new()
+        {
+            new StartMenuProvider()
+        };
+
+    private readonly SemaphoreSlim _refreshGate = new(1, 1);
 
     private IReadOnlyList<InstalledApplication> _applications =
         Array.Empty<InstalledApplication>();
+
+    private DateTime _lastRefresh = DateTime.MinValue;
 
     public IReadOnlyList<InstalledApplication> Applications =>
         _applications;
@@ -24,52 +30,68 @@ public sealed class ApplicationCatalog
     public async Task RefreshAsync(
         CancellationToken cancellationToken = default)
     {
-        var discovered = new List<InstalledApplication>();
+        await _refreshGate.WaitAsync(cancellationToken);
 
-        foreach (var provider in _providers)
+        try
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            var applications = new List<InstalledApplication>();
 
-            var results = await provider.DiscoverAsync(
-                cancellationToken);
+            foreach (var provider in _providers)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
 
-            discovered.AddRange(results);
+                var discovered = await provider.DiscoverAsync(
+                    cancellationToken);
+
+                applications.AddRange(discovered);
+            }
+
+            _applications = applications
+                .GroupBy(
+                    GetIdentity,
+                    StringComparer.OrdinalIgnoreCase)
+                .Select(group => group.First())
+                .OrderBy(
+                    app => app.Name,
+                    StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+
+            _lastRefresh = DateTime.UtcNow;
         }
+        finally
+        {
+            _refreshGate.Release();
+        }
+    }
 
-        _applications = discovered
-            .GroupBy(
-                app => app.Id,
-                StringComparer.OrdinalIgnoreCase)
-            .Select(group => group.First())
-            .OrderBy(
-                app => app.Name,
-                StringComparer.OrdinalIgnoreCase)
-            .ToArray();
+    public async Task RefreshIfNeededAsync()
+    {
+        if (DateTime.UtcNow - _lastRefresh <
+            TimeSpan.FromMinutes(10))
+            return;
+
+        await RefreshAsync();
     }
 
     public IReadOnlyList<InstalledApplication> Search(
         string query,
         int limit = 20)
     {
-        limit = Math.Max(0, limit);
+        return SearchRankingService.Rank(
+            _applications,
+            query,
+            limit);
+    }
 
-        if (string.IsNullOrWhiteSpace(query))
-            return _applications.Take(limit).ToArray();
+    private static string GetIdentity(
+        InstalledApplication app)
+    {
+        if (!string.IsNullOrWhiteSpace(app.AppUserModelId))
+            return app.AppUserModelId;
 
-        query = query.Trim();
+        if (!string.IsNullOrWhiteSpace(app.ExecutablePath))
+            return app.ExecutablePath + "|" + app.Name;
 
-        return _applications
-            .Where(app => app.Name.Contains(
-                query,
-                StringComparison.OrdinalIgnoreCase))
-            .OrderByDescending(app => app.Name.Equals(
-                query,
-                StringComparison.OrdinalIgnoreCase))
-            .ThenByDescending(app => app.Name.StartsWith(
-                query,
-                StringComparison.OrdinalIgnoreCase))
-            .ThenBy(app => app.Name)
-            .Take(limit)
-            .ToArray();
+        return app.LaunchTarget;
     }
 }

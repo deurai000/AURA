@@ -12,6 +12,7 @@ namespace Aura.Desktop.Applications.Icons;
 
 public static class NativeApplicationIconService
 {
+    private const int CacheLimit = 256;
     private static readonly ConcurrentDictionary<string, ImageSource>
         Cache = new(StringComparer.OrdinalIgnoreCase);
 
@@ -54,6 +55,9 @@ public static class NativeApplicationIconService
 
     public static ImageSource? GetIcon(string? path)
     {
+        if (Cache.Count >= CacheLimit)
+            Cache.Clear();
+
         if (string.IsNullOrWhiteSpace(path))
             return null;
 
@@ -106,3 +110,4 @@ public static class NativeApplicationIconService
 
     public static int CachedIconCount => Cache.Count;
 }
+
