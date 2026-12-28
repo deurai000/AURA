@@ -31,6 +31,12 @@ All notable changes to AURA are documented here.
 - Bounded styled icon cache with FIFO eviction
 - Three-level automatic icon selection
 - Extended icon engine diagnostics
+- Native running application detection
+- Visible window filtering
+- Executable-based process grouping
+- Event-driven application monitoring
+- Debounced window notifications
+- Running application diagnostic project
 
 ## [0.4.0]
 
@@ -130,6 +136,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 

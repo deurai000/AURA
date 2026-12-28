@@ -105,6 +105,21 @@ Version 0.5.0 is under development.
 - Spotlight Search
 - Persistent icon caching
 
+### Running Application Detection
+
+- Native Windows window enumeration
+- Visible desktop application detection
+- Executable-based application grouping
+- Event-driven window monitoring
+- Debounced application refresh notifications
+
+### Icon Pack Support (Planned)
+
+- User-imported macOS icon packs
+- Automatic application-to-icon mapping
+- Original AURA icon fallback
+- Local icon storage without external API requirements
+
 ## Installation
 
 Download the latest available build from:
@@ -232,6 +247,7 @@ Samir Rai
 
 AURA is an independent Windows customization project.
 It is not affiliated with Apple or Microsoft.
+
 
 
 
