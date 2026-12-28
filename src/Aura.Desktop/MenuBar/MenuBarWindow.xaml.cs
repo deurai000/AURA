@@ -1,4 +1,7 @@
-﻿using Aura.Desktop.MenuBar.Services;
+﻿using System.Windows.Media;
+using System.Net.NetworkInformation;
+using Microsoft.Win32;
+using Aura.Desktop.MenuBar.Services;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -39,6 +42,7 @@ public partial class MenuBarWindow : Window
             SystemParameters_Changed;
 
         _clockTimer.Start();
+        InitializeSystemIndicators();
 
         _foreground.ApplicationChanged += ForegroundChanged;
 
@@ -158,6 +162,7 @@ public partial class MenuBarWindow : Window
     protected override void OnClosed(EventArgs e)
     {
         _clockTimer.Stop();
+        DisposeSystemIndicators();
 
         _foreground.ApplicationChanged -= ForegroundChanged;
         _foreground.Dispose();
@@ -177,5 +182,142 @@ public partial class MenuBarWindow : Window
             ActiveApplicationText.Text = name;
         });
     }
+
+    private bool _indicatorsInitialized;
+
+    private void InitializeSystemIndicators()
+    {
+        if (_indicatorsInitialized)
+            return;
+
+        _indicatorsInitialized = true;
+
+        SystemEvents.PowerModeChanged += PowerModeChanged;
+
+        NetworkChange.NetworkAvailabilityChanged +=
+            NetworkAvailabilityChanged;
+
+        NetworkChange.NetworkAddressChanged +=
+            NetworkAddressChanged;
+
+        UpdateBattery();
+        UpdateNetwork();
+    }
+
+    private void DisposeSystemIndicators()
+    {
+        _indicatorsInitialized = false;
+
+        SystemEvents.PowerModeChanged -= PowerModeChanged;
+
+        NetworkChange.NetworkAvailabilityChanged -=
+            NetworkAvailabilityChanged;
+
+        NetworkChange.NetworkAddressChanged -=
+            NetworkAddressChanged;
+    }
+
+    private void PowerModeChanged(
+        object sender,
+        PowerModeChangedEventArgs e)
+    {
+        Dispatcher.InvokeAsync(() =>
+        {
+            if (_indicatorsInitialized)
+                UpdateBattery();
+        });
+    }
+
+    private void NetworkAvailabilityChanged(
+        object? sender,
+        NetworkAvailabilityEventArgs e)
+    {
+        QueueNetworkUpdate();
+    }
+
+    private void NetworkAddressChanged(
+        object? sender,
+        EventArgs e)
+    {
+        QueueNetworkUpdate();
+    }
+
+    private void QueueNetworkUpdate()
+    {
+        Dispatcher.InvokeAsync(() =>
+        {
+            if (_indicatorsInitialized)
+                UpdateNetwork();
+        });
+    }
+
+    private void UpdateBattery()
+    {
+        var battery = BatteryService.Read();
+
+        BatteryButton.Visibility = battery.HasBattery
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+
+        if (!battery.HasBattery)
+            return;
+
+        BatteryText.Text = battery.Percentage is int percent
+            ? $"{percent}%"
+            : "?";
+
+        BatteryFill.Width = battery.Percentage is int level
+            ? 18.0 * level / 100.0
+            : 0;
+
+        BatteryFill.Fill = battery.IsCharging
+            ? Brushes.LightGreen
+            : battery.Percentage is int p && p <= 20
+                ? Brushes.OrangeRed
+                : Brushes.White;
+
+        ChargingIcon.Visibility = battery.IsCharging
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+
+        BatteryButton.ToolTip = battery.IsCharging
+            ? "Battery charging"
+            : battery.IsPluggedIn
+                ? "Connected to power"
+                : "Running on battery";
+    }
+
+    private void UpdateNetwork()
+    {
+        var network = NetworkService.Read();
+
+        NetworkIcon.Opacity =
+            network.IsConnected ? 1.0 : 0.35;
+
+        NetworkButton.ToolTip = !network.IsConnected
+            ? "No network connection"
+            : network.HasWifi && network.HasEthernet
+                ? "Wi-Fi and Ethernet available"
+                : network.HasWifi
+                    ? "Wi-Fi connected"
+                    : network.HasEthernet
+                        ? "Ethernet available"
+                        : "Network available";
+    }
+
+    private void OpenNetworkSettings(
+        object sender,
+        RoutedEventArgs e)
+    {
+        LaunchSafely("ms-settings:network");
+    }
+
+    private void OpenBatterySettings(
+        object sender,
+        RoutedEventArgs e)
+    {
+        LaunchSafely("ms-settings:powersleep");
+    }
 }
+
 

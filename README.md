@@ -64,6 +64,12 @@ Version 0.4.0 is currently under development.
 - Independent floating top menu bar
 - Event-driven active application detection
 - Friendly application names
+- Battery percentage and charging status
+- Low battery indication
+- Automatic battery indicator hiding on desktop PCs
+- Network availability indication
+- Battery and network settings shortcuts
+- Event-driven system status updates
 - Native Windows foreground event integration
 - AURA application menu
 - Local date and time
@@ -71,8 +77,7 @@ Version 0.4.0 is currently under development.
 - Windows Settings shortcut
 - Task Manager shortcut
 
-Planned additions include
-battery status, network status and audio controls.
+Planned additions include audio controls and quick system controls.
 
 ## Installation
 
@@ -219,5 +224,6 @@ Samir Rai
 AURA is an independent Windows desktop customization project.
 It is not affiliated with, endorsed by or developed by Apple
 or Microsoft.
+
 
 

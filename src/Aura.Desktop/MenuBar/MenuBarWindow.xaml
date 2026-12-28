@@ -79,7 +79,76 @@
                         Orientation="Horizontal"
                         Margin="0,0,12,0">
 
-                <TextBlock x:Name="ClockText"
+                                <Button x:Name="NetworkButton"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Padding="8,0"
+                        Foreground="White"
+                        ToolTip="Network status"
+                        Click="OpenNetworkSettings">
+
+                    <StackPanel Orientation="Horizontal">
+                        <Path x:Name="NetworkIcon"
+                              Width="17"
+                              Height="14"
+                              Stretch="Uniform"
+                              Stroke="White"
+                              StrokeThickness="1.6"
+                              StrokeStartLineCap="Round"
+                              StrokeEndLineCap="Round"
+                              Data="M1,5 Q10,-2 19,5 M4,9 Q10,4 16,9 M7,13 Q10,10 13,13 M10,16 L10,16.5"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="BatteryButton"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Padding="8,0"
+                        Foreground="White"
+                        Click="OpenBatterySettings">
+
+                    <StackPanel Orientation="Horizontal"
+                                VerticalAlignment="Center">
+
+                        <TextBlock x:Name="BatteryText"
+                                   FontSize="12"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,5,0"/>
+
+                        <Canvas Width="25" Height="14">
+
+                            <Rectangle Width="22"
+                                       Height="12"
+                                       Canvas.Top="1"
+                                       Stroke="White"
+                                       RadiusX="3"
+                                       RadiusY="3"/>
+
+                            <Rectangle Width="2"
+                                       Height="6"
+                                       Canvas.Left="23"
+                                       Canvas.Top="4"
+                                       Fill="White"/>
+
+                            <Rectangle x:Name="BatteryFill"
+                                       Width="18"
+                                       Height="8"
+                                       Canvas.Left="2"
+                                       Canvas.Top="3"
+                                       RadiusX="1"
+                                       RadiusY="1"
+                                       Fill="White"/>
+
+                            <Path x:Name="ChargingIcon"
+                                  Visibility="Collapsed"
+                                  Fill="#FFFFCC"
+                                  Data="M12,0 L6,8 L11,8 L9,14 L17,5 L12,5 Z"/>
+
+                        </Canvas>
+                    </StackPanel>
+                </Button>
+
+<TextBlock x:Name="ClockText"
                            Foreground="White"
                            FontSize="12"
                            VerticalAlignment="Center"/>
@@ -91,4 +160,5 @@
         </DockPanel>
     </Border>
 </Window>
+
 
