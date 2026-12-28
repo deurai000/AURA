@@ -1,4 +1,9 @@
-﻿using System;
+﻿using System.IO;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+using Aura.Desktop.Spotlight.Services;
+using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
@@ -16,6 +21,7 @@ public partial class SpotlightWindow : Window
     private static bool _catalogLoaded;
     private bool _ready;
     private bool _closed;
+    private CancellationTokenSource? _searchCancellation;
 
     public SpotlightWindow()
     {
@@ -58,27 +64,104 @@ public partial class SpotlightWindow : Window
             UpdateResults();
     }
 
-    private void UpdateResults()
+    private async void UpdateResults()
     {
+        _searchCancellation?.Cancel();
+
+        var cancellation = new CancellationTokenSource();
+        _searchCancellation = cancellation;
+
+        var token = cancellation.Token;
         string query = SearchBox.Text.Trim();
 
-        var results = Catalog.Search(query, 8)
-            .Select(app => new SpotlightResult
+        try
+        {
+            var results = Catalog.Search(query, 8)
+                .Select(app => new SpotlightResult
+                {
+                    Name = app.Name,
+                    Target = app.LaunchTarget,
+                    Description = "Application",
+                    Type = SpotlightResultType.Application,
+                    Icon = ApplicationIconEngine.GetIcon(app)
+                })
+                .ToList();
+
+            if (_closed || token.IsCancellationRequested)
+                return;
+
+            DisplayResults(results);
+
+            if (query.Length < 2)
+                return;
+
+            await Task.Delay(300, token);
+
+            var files = await FileSearchService.SearchAsync(
+                query, 10, token);
+
+            if (_closed || token.IsCancellationRequested)
+                return;
+
+            foreach (var file in files)
             {
-                Name = app.Name,
-                Target = app.LaunchTarget,
-                Icon = ApplicationIconEngine.GetIcon(app)
-            })
-            .ToArray();
+                results.Add(new SpotlightResult
+                {
+                    Name = file.Name,
+                    Target = file.Path,
 
-        ResultsList.ItemsSource = results;
+                    Description = file.IsFolder
+                        ? "Folder"
+                        : Path.GetDirectoryName(file.Path)
+                            ?? "File",
 
-        StatusText.Text = results.Length == 0
-            ? "No applications found"
-            : "Applications";
+                    Type = file.IsFolder
+                        ? SpotlightResultType.Folder
+                        : SpotlightResultType.File,
 
-        if (results.Length > 0)
-            ResultsList.SelectedIndex = 0;
+                    Icon = NativeApplicationIconService
+                        .GetIcon(file.Path)
+                });
+            }
+
+            DisplayResults(results);
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (Exception ex)
+        {
+            if (!_closed && !token.IsCancellationRequested)
+                StatusText.Text = "Search error: " + ex.Message;
+        }
+        finally
+        {
+            if (ReferenceEquals(_searchCancellation, cancellation))
+                _searchCancellation = null;
+
+            cancellation.Dispose();
+        }
+    }
+
+    private void DisplayResults(
+        List<SpotlightResult> results)
+    {
+        string? selectedTarget =
+            (ResultsList.SelectedItem as SpotlightResult)?.Target;
+
+        ResultsList.ItemsSource = results.ToArray();
+
+        StatusText.Text = results.Count == 0
+            ? "No results found"
+            : $"{results.Count} results";
+
+        if (results.Count > 0)
+        {
+            int index = results.FindIndex(
+                item => item.Target == selectedTarget);
+
+            ResultsList.SelectedIndex = Math.Max(0, index);
+        }
     }
 
     private void Window_KeyDown(
@@ -163,6 +246,8 @@ public partial class SpotlightWindow : Window
     protected override void OnClosed(EventArgs e)
     {
         _closed = true;
+        _searchCancellation?.Cancel();
         base.OnClosed(e);
     }
 }
+

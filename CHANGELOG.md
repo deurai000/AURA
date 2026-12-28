@@ -7,6 +7,12 @@ All notable changes to AURA are documented here.
 ### Spotlight
 
 - Native Spotlight search interface
+- Indexed file and folder search
+- Windows Search integration
+- Unified application and file results
+- File and folder icon support
+- Asynchronous search with debounce
+- Search cancellation and concurrency control
 - Global Spotlight keyboard shortcut
 - Native Windows hotkey registration
 - Spotlight keyboard toggle
@@ -163,6 +169,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 

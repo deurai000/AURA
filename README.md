@@ -143,6 +143,12 @@ Version 0.5.0 is under development.
 - Automatic shortcut cleanup on exit
 - Automatic installed application discovery
 - Instant application name filtering
+- Windows Search index integration
+- File and folder search
+- Direct document and folder launching
+- Debounced asynchronous search
+- Cancellation of outdated search requests
+- No independent background disk indexing
 - Keyboard navigation
 - Application icon integration
 - Launch applications directly from search
@@ -275,6 +281,7 @@ Samir Rai
 
 AURA is an independent Windows customization project.
 It is not affiliated with Apple or Microsoft.
+
 
 
 

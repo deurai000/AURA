@@ -153,7 +153,7 @@
                                            Foreground="White"
                                            TextTrimming="CharacterEllipsis"/>
 
-                                <TextBlock Text="Application"
+                                <TextBlock Text="{Binding Description}"
                                            FontSize="11"
                                            Foreground="#BBC4D0"/>
 
@@ -177,3 +177,4 @@
     </Border>
 
 </Window>
+
