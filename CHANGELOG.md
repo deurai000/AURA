@@ -9,6 +9,8 @@ All notable changes to AURA are documented here.
 - Independent desktop menu bar
 - Native foreground application tracking
 - Battery and charging indicators
+- Fully charged battery power indication
+- Periodic battery status refresh
 - Low battery visual warning
 - Network availability indicator
 - Power and network event subscriptions
@@ -68,6 +70,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 

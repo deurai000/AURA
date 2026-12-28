@@ -64,7 +64,7 @@ Version 0.4.0 is currently under development.
 - Independent floating top menu bar
 - Event-driven active application detection
 - Friendly application names
-- Battery percentage and charging status
+- Battery percentage, charging and external power status
 - Low battery indication
 - Automatic battery indicator hiding on desktop PCs
 - Network availability indication
@@ -224,6 +224,7 @@ Samir Rai
 AURA is an independent Windows desktop customization project.
 It is not affiliated with, endorsed by or developed by Apple
 or Microsoft.
+
 
 
 

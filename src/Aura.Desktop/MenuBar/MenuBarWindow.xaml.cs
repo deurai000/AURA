@@ -75,6 +75,14 @@ public partial class MenuBarWindow : Window
         EventArgs e)
     {
         UpdateClock();
+
+        if (_indicatorsInitialized &&
+            DateTime.UtcNow - _lastBatteryRefresh >=
+                TimeSpan.FromSeconds(30))
+        {
+            UpdateBattery();
+            _lastBatteryRefresh = DateTime.UtcNow;
+        }
     }
 
     private void UpdateClock()
@@ -184,6 +192,7 @@ public partial class MenuBarWindow : Window
     }
 
     private bool _indicatorsInitialized;
+    private DateTime _lastBatteryRefresh = DateTime.MinValue;
 
     private void InitializeSystemIndicators()
     {
@@ -270,21 +279,23 @@ public partial class MenuBarWindow : Window
             ? 18.0 * level / 100.0
             : 0;
 
-        BatteryFill.Fill = battery.IsCharging
+        BatteryFill.Fill = battery.IsPluggedIn
             ? Brushes.LightGreen
             : battery.Percentage is int p && p <= 20
                 ? Brushes.OrangeRed
                 : Brushes.White;
 
-        ChargingIcon.Visibility = battery.IsCharging
+        ChargingIcon.Visibility = battery.IsPluggedIn
             ? Visibility.Visible
             : Visibility.Collapsed;
 
-        BatteryButton.ToolTip = battery.IsCharging
-            ? "Battery charging"
-            : battery.IsPluggedIn
-                ? "Connected to power"
-                : "Running on battery";
+        BatteryButton.ToolTip = battery.IsPluggedIn
+            ? battery.Percentage == 100
+                ? "Fully charged - connected to power"
+                : battery.IsCharging
+                    ? "Battery charging"
+                    : "Connected to power - not charging"
+            : "Running on battery";
     }
 
     private void UpdateNetwork()
@@ -319,5 +330,7 @@ public partial class MenuBarWindow : Window
         LaunchSafely("ms-settings:powersleep");
     }
 }
+
+
 
 
