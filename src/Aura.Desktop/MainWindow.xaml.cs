@@ -71,17 +71,46 @@ public partial class MainWindow : Window
         });
     }
 
+
     private void Window_Loaded(
         object sender,
         RoutedEventArgs e)
     {
+        PositionDock();
+
+        SystemParameters.StaticPropertyChanged +=
+            SystemParameters_Changed;
+    }
+
+    private void PositionDock()
+    {
         Rect workArea = SystemParameters.WorkArea;
 
-        Left = workArea.Left +
-               (workArea.Width - ActualWidth) / 2;
+        MaxWidth = Math.Max(1, workArea.Width - 24);
 
-        Top = workArea.Bottom - ActualHeight - 12;
+        Left = workArea.Left +
+               Math.Max(0, (workArea.Width - ActualWidth) / 2);
+
+        Top = Math.Max(
+            workArea.Top,
+            workArea.Bottom - ActualHeight - 12);
     }
+
+    private void SystemParameters_Changed(
+        object? sender,
+        System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        Dispatcher.InvokeAsync(PositionDock);
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        SystemParameters.StaticPropertyChanged -=
+            SystemParameters_Changed;
+
+        base.OnClosed(e);
+    }
+
 
     private void LaunchApp(
         object sender,
