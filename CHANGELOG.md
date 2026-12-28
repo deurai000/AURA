@@ -7,6 +7,9 @@ All notable changes to AURA are documented here.
 ### Added
 
 - Independent desktop menu bar
+- Native foreground application tracking
+- Friendly application name resolution
+- Automatic foreground event hook cleanup
 - AURA application menu
 - Date and time display
 - Show and hide dock controls
@@ -60,4 +63,5 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 

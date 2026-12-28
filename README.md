@@ -62,13 +62,16 @@ Version 0.4.0 is currently under development.
 ### Desktop Menu Bar
 
 - Independent floating top menu bar
+- Event-driven active application detection
+- Friendly application names
+- Native Windows foreground event integration
 - AURA application menu
 - Local date and time
 - Show and hide dock controls
 - Windows Settings shortcut
 - Task Manager shortcut
 
-Planned additions include active application detection,
+Planned additions include
 battery status, network status and audio controls.
 
 ## Installation
@@ -216,4 +219,5 @@ Samir Rai
 AURA is an independent Windows desktop customization project.
 It is not affiliated with, endorsed by or developed by Apple
 or Microsoft.
+
 

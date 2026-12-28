@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Aura.Desktop.MenuBar.Services;
+using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -10,6 +11,9 @@ namespace Aura.Desktop.MenuBar;
 public partial class MenuBarWindow : Window
 {
     private readonly DispatcherTimer _clockTimer;
+
+    private readonly ForegroundApplicationService _foreground
+        = new();
 
     public MenuBarWindow()
     {
@@ -35,6 +39,17 @@ public partial class MenuBarWindow : Window
             SystemParameters_Changed;
 
         _clockTimer.Start();
+
+        _foreground.ApplicationChanged += ForegroundChanged;
+
+        try
+        {
+            _foreground.Start();
+        }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            ActiveApplicationText.Text = "Desktop";
+        }
     }
 
     private void PositionMenuBar()
@@ -144,6 +159,9 @@ public partial class MenuBarWindow : Window
     {
         _clockTimer.Stop();
 
+        _foreground.ApplicationChanged -= ForegroundChanged;
+        _foreground.Dispose();
+
         _clockTimer.Tick -= ClockTimer_Tick;
 
         SystemParameters.StaticPropertyChanged -=
@@ -151,4 +169,13 @@ public partial class MenuBarWindow : Window
 
         base.OnClosed(e);
     }
+
+    private void ForegroundChanged(string name)
+    {
+        Dispatcher.InvokeAsync(() =>
+        {
+            ActiveApplicationText.Text = name;
+        });
+    }
 }
+

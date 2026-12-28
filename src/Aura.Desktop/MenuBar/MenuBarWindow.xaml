@@ -66,7 +66,7 @@
 
                 </Button>
 
-                <TextBlock Text="Desktop"
+                <TextBlock x:Name="ActiveApplicationText" Text="Desktop" MaxWidth="240" TextTrimming="CharacterEllipsis"
                            Foreground="White"
                            FontWeight="SemiBold"
                            FontSize="12"
@@ -91,3 +91,4 @@
         </DockPanel>
     </Border>
 </Window>
+
