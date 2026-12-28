@@ -101,6 +101,12 @@
                                 ToolTip="{Binding Name}"
                                 AutomationProperties.Name="{Binding Name}"
                                 Click="LaunchApp">
+                            <Button.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Unpin from AURA"
+                                              Click="UnpinApplication"/>
+                                </ContextMenu>
+                            </Button.ContextMenu>
                             <Grid>
                                 <TextBlock Text="{Binding Name}"
                                            Foreground="White"
@@ -136,6 +142,24 @@
                     Background="#55FFFFFF"
                     Margin="8,10"/>
 
+            <Button Content="+"
+                    Foreground="White"
+                    FontSize="28"
+                    ToolTip="Pin application"
+                    Click="PinApplication"/>
+
+            <Button Content="..."
+                    Foreground="White"
+                    FontSize="20"
+                    ToolTip="Dock options">
+                <Button.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Restore default dock"
+                                  Click="RestoreDefaults"/>
+                    </ContextMenu>
+                </Button.ContextMenu>
+            </Button>
+
             <Button Content="×"
                     Foreground="White"
                     FontSize="28"
@@ -146,3 +170,4 @@
         </StackPanel>
     </Border>
 </Window>
+
