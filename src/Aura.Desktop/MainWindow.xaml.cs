@@ -1,76 +1,32 @@
-﻿
+﻿using System.Windows.Media;
+using System.Windows.Input;
 using System;
-using System.Collections.ObjectModel;
 using System.IO;
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
+using Microsoft.Win32;
 using Aura.Desktop.Models;
 using Aura.Desktop.Services;
+using Aura.Desktop.Dock;
 
 namespace Aura.Desktop;
 
 public partial class MainWindow : Window
 {
-    public ObservableCollection<DockItem> DockItems { get; }
-        = new();
+    private readonly DockManager _dock = new();
+
+    public ObservableCollection<DockItem> DockItems
+        => _dock.Items;
 
     public MainWindow()
     {
         InitializeComponent();
-        LoadDockItems();
+
         DataContext = this;
+
+        ExecuteSafely(_dock.Load);
     }
-
-    private void LoadDockItems()
-    {
-        string windows = Environment.GetFolderPath(
-            Environment.SpecialFolder.Windows);
-
-        string system = Environment.SystemDirectory;
-
-        AddDockItem(
-            "File Explorer",
-            Path.Combine(windows, "explorer.exe"));
-
-        AddDockItem(
-            "Command Prompt",
-            Path.Combine(system, "cmd.exe"));
-
-        AddDockItem(
-            "Notepad",
-            Path.Combine(system, "notepad.exe"));
-
-        AddDockItem(
-            "Calculator",
-            Path.Combine(system, "calc.exe"));
-
-        AddDockItem(
-            "Task Manager",
-            Path.Combine(system, "Taskmgr.exe"));
-
-        AddDockItem(
-            "Control Panel",
-            Path.Combine(system, "control.exe"));
-
-        AddDockItem(
-            "Settings",
-            "ms-settings:");
-
-        AddDockItem(
-            "Browser",
-            "https://www.google.com");
-    }
-
-    private void AddDockItem(string name, string target)
-    {
-        DockItems.Add(new DockItem
-        {
-            Name = name,
-            Target = target,
-            Icon = IconService.GetIcon(target)
-        });
-    }
-
 
     private void Window_Loaded(
         object sender,
@@ -89,11 +45,20 @@ public partial class MainWindow : Window
         MaxWidth = Math.Max(1, workArea.Width - 24);
 
         Left = workArea.Left +
-               Math.Max(0, (workArea.Width - ActualWidth) / 2);
+            Math.Max(0, (workArea.Width - ActualWidth) / 2);
 
         Top = Math.Max(
             workArea.Top,
             workArea.Bottom - ActualHeight - 12);
+    }
+
+    protected override void OnRenderSizeChanged(
+        SizeChangedInfo sizeInfo)
+    {
+        base.OnRenderSizeChanged(sizeInfo);
+
+        if (IsLoaded)
+            PositionDock();
     }
 
     private void SystemParameters_Changed(
@@ -103,26 +68,85 @@ public partial class MainWindow : Window
         Dispatcher.InvokeAsync(PositionDock);
     }
 
-    protected override void OnClosed(EventArgs e)
-    {
-        SystemParameters.StaticPropertyChanged -=
-            SystemParameters_Changed;
-
-        base.OnClosed(e);
-    }
-
-
     private void LaunchApp(
         object sender,
         RoutedEventArgs e)
     {
-        if (sender is not Button button ||
-            button.Tag is not string target)
+        if (sender is Button button &&
+            button.Tag is string target)
+        {
+            ExecuteSafely(() =>
+                LauncherService.Launch(target));
+        }
+    }
+
+    private void PinApplication(
+        object sender,
+        RoutedEventArgs e)
+    {
+        var dialog = new OpenFileDialog
+        {
+            Title = "Select an application",
+            Filter = "Applications (*.exe)|*.exe",
+            CheckFileExists = true,
+            Multiselect = false
+        };
+
+        if (dialog.ShowDialog(this) != true)
             return;
 
+        string path = dialog.FileName;
+
+        ExecuteSafely(() =>
+        {
+            string name =
+                Path.GetFileNameWithoutExtension(path);
+
+            if (!_dock.Pin(name, path))
+            {
+                MessageBox.Show(
+                    this,
+                    "This application is already pinned.",
+                    "AURA",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
+        });
+    }
+
+    private void UnpinApplication(
+        object sender,
+        RoutedEventArgs e)
+    {
+        if (sender is not MenuItem menu ||
+            menu.Parent is not ContextMenu context ||
+            context.PlacementTarget is not Button button ||
+            button.DataContext is not DockItem item)
+            return;
+
+        ExecuteSafely(() => _dock.Unpin(item.Id));
+    }
+
+    private void RestoreDefaults(
+        object sender,
+        RoutedEventArgs e)
+    {
+        var result = MessageBox.Show(
+            this,
+            "Replace your pinned applications with the default dock?",
+            "Restore default dock",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Question);
+
+        if (result == MessageBoxResult.Yes)
+            ExecuteSafely(_dock.RestoreDefaults);
+    }
+
+    private void ExecuteSafely(Action action)
+    {
         try
         {
-            LauncherService.Launch(target);
+            action();
         }
         catch (Exception ex)
         {
@@ -140,4 +164,130 @@ public partial class MainWindow : Window
     {
         Application.Current.Shutdown();
     }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        SystemParameters.StaticPropertyChanged -=
+            SystemParameters_Changed;
+
+        base.OnClosed(e);
+    }
+
+    private Point _dragStart;
+    private DockItem? _draggedItem;
+    private bool _dragInProgress;
+
+    private void DockItem_MouseDown(
+        object sender,
+        MouseButtonEventArgs e)
+    {
+        _dragStart = e.GetPosition(this);
+
+        _draggedItem =
+            (sender as Button)?.DataContext as DockItem;
+    }
+
+    private void DockItem_MouseMove(
+        object sender,
+        MouseEventArgs e)
+    {
+        if (_dragInProgress ||
+            _draggedItem is null ||
+            e.LeftButton != MouseButtonState.Pressed)
+            return;
+
+        Point position = e.GetPosition(this);
+
+        if (Math.Abs(position.X - _dragStart.X) <
+                SystemParameters.MinimumHorizontalDragDistance &&
+            Math.Abs(position.Y - _dragStart.Y) <
+                SystemParameters.MinimumVerticalDragDistance)
+            return;
+
+        if (sender is not Button button)
+            return;
+
+        var data = new DataObject(
+            "AURA.DockItem",
+            _draggedItem.Id);
+
+        _dragInProgress = true;
+
+        try
+        {
+            DragDrop.DoDragDrop(
+                button,
+                data,
+                DragDropEffects.Move);
+        }
+        finally
+        {
+            _dragInProgress = false;
+            _draggedItem = null;
+        }
+    }
+
+    private void DockItem_DragOver(
+        object sender,
+        DragEventArgs e)
+    {
+        e.Effects = e.Data.GetDataPresent("AURA.DockItem")
+            ? DragDropEffects.Move
+            : DragDropEffects.None;
+
+        if (sender is Button button)
+        {
+            if (e.Effects == DragDropEffects.Move)
+                button.Background = Brushes.DodgerBlue;
+            else
+                button.ClearValue(Control.BackgroundProperty);
+        }
+
+        e.Handled = true;
+    }
+
+    private void DockItem_Drop(
+        object sender,
+        DragEventArgs e)
+    {
+        if (sender is Button dropButton)
+            dropButton.ClearValue(Control.BackgroundProperty);
+
+        if (!e.Data.GetDataPresent("AURA.DockItem") ||
+            sender is not Button button ||
+            button.DataContext is not DockItem target ||
+            e.Data.GetData("AURA.DockItem") is not string sourceId)
+            return;
+
+        int oldIndex = -1;
+
+        for (int i = 0; i < DockItems.Count; i++)
+        {
+            if (DockItems[i].Id == sourceId)
+            {
+                oldIndex = i;
+                break;
+            }
+        }
+
+        int newIndex = DockItems.IndexOf(target);
+
+        if (oldIndex >= 0 && newIndex >= 0)
+        {
+            ExecuteSafely(() =>
+                _dock.Move(oldIndex, newIndex));
+        }
+
+        e.Handled = true;
+    }
+
+    private void DockItem_DragLeave(
+        object sender,
+        DragEventArgs e)
+    {
+        if (sender is Button button)
+            button.ClearValue(Control.BackgroundProperty);
+    }
 }
+
+

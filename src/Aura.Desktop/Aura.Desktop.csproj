@@ -14,9 +14,9 @@
 
     <Product>AURA</Product>
     <Title>AURA Desktop</Title>
-    <Version>0.2.0</Version>
-    <AssemblyVersion>0.2.0.0</AssemblyVersion>
-    <FileVersion>0.2.0.0</FileVersion>
+    <Version>0.3.0</Version>
+    <AssemblyVersion>0.3.0.0</AssemblyVersion>
+    <FileVersion>0.3.0.0</FileVersion>
 
     <Description>
       Lightweight desktop customization for Windows.
@@ -25,4 +25,10 @@
     <Deterministic>true</Deterministic>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Resource Include="Assets/Icons/macOS/*.png" />
+  </ItemGroup>
+
 </Project>
+
+
