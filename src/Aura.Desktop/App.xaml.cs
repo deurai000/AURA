@@ -31,6 +31,12 @@ public partial class App : Application
             if (MainWindow is null)
                 return;
 
+            MainWindow.Closed += (_, _) =>
+            {
+                if (!Dispatcher.HasShutdownStarted)
+                    Shutdown();
+            };
+
             _menuBar = new MenuBarWindow();
             _menuBar.Show();
         }));
@@ -46,3 +52,4 @@ public partial class App : Application
         base.OnExit(e);
     }
 }
+

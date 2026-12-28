@@ -50,8 +50,12 @@ local configuration and straightforward installation.
 - Native C# and WPF implementation
 - Event-driven application architecture
 - Cached application icons
+- Coalesced network and audio updates
+- Reduced clock timer frequency
+- Explicit application shutdown
+- CPU and memory measurement script
 - No Electron or embedded browser engine
-- No continuous background polling
+- Event-driven updates where supported, with periodic clock and battery refresh
 - Single-instance protection
 
 
@@ -216,6 +220,21 @@ Configuration is stored locally and is not uploaded to a server.
 | v0.9.0 | Installer and automated release builds |
 | v1.0.0 | Stable public release |
 
+
+## Performance Testing
+
+AURA includes a PowerShell performance measurement script.
+
+Start AURA using a Release build, then run:
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Measure-AuraPerformance.ps1 -Duration 60
+
+The script measures CPU usage, working-set memory,
+private memory and process handle counts.
+
+Performance results depend on the Windows version,
+hardware, display configuration and active features.
+
 ## Known Limitations
 
 - Dock positioning currently targets the primary monitor.
@@ -243,6 +262,7 @@ Samir Rai
 AURA is an independent Windows desktop customization project.
 It is not affiliated with, endorsed by or developed by Apple
 or Microsoft.
+
 
 
 

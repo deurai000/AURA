@@ -40,6 +40,18 @@ All notable changes to AURA are documented here.
 - Show and hide dock controls
 - Windows Settings and Task Manager shortcuts
 
+### Optimized
+
+- Reduced clock timer frequency
+- Coalesced network update notifications
+- Coalesced audio update notifications
+- Improved application shutdown handling
+
+### Development Tools
+
+- Added CPU and memory measurement script
+- Added performance testing documentation
+
 ## [0.3.0]
 
 ### Added
@@ -88,6 +100,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 

@@ -25,7 +25,7 @@ public partial class MenuBarWindow : Window
 
         _clockTimer = new DispatcherTimer
         {
-            Interval = TimeSpan.FromSeconds(1)
+            Interval = TimeSpan.FromSeconds(5)
         };
 
         _clockTimer.Tick += ClockTimer_Tick;
@@ -210,6 +210,7 @@ public partial class MenuBarWindow : Window
     }
 
     private bool _indicatorsInitialized;
+    private int _networkUpdateQueued;
     private DateTime _lastBatteryRefresh = DateTime.MinValue;
 
     private void InitializeSystemIndicators()
@@ -271,14 +272,21 @@ public partial class MenuBarWindow : Window
 
     private void QueueNetworkUpdate()
     {
+        if (System.Threading.Interlocked.Exchange(
+            ref _networkUpdateQueued, 1) != 0)
+            return;
+
         Dispatcher.InvokeAsync(() =>
         {
+            System.Threading.Interlocked.Exchange(
+                ref _networkUpdateQueued, 0);
+
             if (_indicatorsInitialized)
                 UpdateNetwork();
         });
     }
 
-    private void UpdateBattery()
+private void UpdateBattery()
     {
         var battery = BatteryService.Read();
 
@@ -350,6 +358,7 @@ public partial class MenuBarWindow : Window
 
     private AudioService? _audio;
     private bool _updatingAudio;
+    private int _audioUpdateQueued;
 
     private void InitializeAudio()
     {
@@ -381,10 +390,21 @@ public partial class MenuBarWindow : Window
 
     private void AudioChanged()
     {
-        Dispatcher.InvokeAsync(UpdateAudio);
+        if (System.Threading.Interlocked.Exchange(
+            ref _audioUpdateQueued, 1) != 0)
+            return;
+
+        Dispatcher.InvokeAsync(() =>
+        {
+            System.Threading.Interlocked.Exchange(
+                ref _audioUpdateQueued, 0);
+
+            if (_audio is not null)
+                UpdateAudio();
+        });
     }
 
-    private void UpdateAudio()
+private void UpdateAudio()
     {
         if (_audio is null)
             return;
@@ -550,6 +570,9 @@ public partial class MenuBarWindow : Window
         }
     }
 }
+
+
+
 
 
 
