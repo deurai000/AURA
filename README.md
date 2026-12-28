@@ -69,6 +69,114 @@ application for Windows, built using C#, WPF and native Windows APIs.
 - Explicit resource cleanup
 - No Electron or browser-based runtime
 
+## Development Preview
+
+Version 0.5.0 is under development.
+
+### Smart Application Discovery
+
+- Asynchronous Start Menu application discovery
+- Current-user and system-wide application detection
+- Shared application catalog
+- Basic application search and ranking
+- Windows shortcut resolution
+- Executable target identification
+- Native application icon extraction
+- In-memory application icon caching
+- Native icon resource cleanup
+- Original vector icon library
+- Automatic executable-based icon mapping
+- Application name-based icon mapping
+- Native icon fallback
+- Cached scalable themed icons
+- Dock integration with the new icon engine
+- Automatic third-party icon styling
+- Application-specific gradient backgrounds
+- Consistent rounded-square icon shapes
+- Native application logo preservation
+- Bounded styled icon cache
+- Offline icon generation
+
+### Planned Features
+
+- Microsoft Store application discovery
+- Automatic macOS-inspired icon theming
+- Running application detection
+- Spotlight Search
+- Persistent icon caching
+
+### Running Application Detection
+
+- Native Windows window enumeration
+- Visible desktop application detection
+- Executable-based application grouping
+- Event-driven window monitoring
+- Debounced application refresh notifications
+
+### Icon Pack Support (Planned)
+
+- User-imported macOS icon packs
+- Automatic application-to-icon mapping
+- Original AURA icon fallback
+- Local icon storage without external API requirements
+
+### Smart Dock
+
+- Automatic running application detection
+- Temporary dock entries for running applications
+- Persistent pinned applications
+- Background application enumeration
+- Automatic removal of closed temporary applications
+- Running application state tracking
+- Visual running application indicators
+- Existing window activation
+- Temporary application pinning
+- Dynamic application context menus
+- Pinned-only dock rearrangement
+- Browser executable matching
+
+### Spotlight Search
+
+- Native floating application search interface
+- Global Alt + Space shortcut
+- Event-driven native hotkey registration
+- Automatic shortcut cleanup on exit
+- Automatic installed application discovery
+- Instant application name filtering
+- Windows Search index integration
+- File and folder search
+- Direct document and folder launching
+- Debounced asynchronous search
+- Cancellation of outdated search requests
+- No independent background disk indexing
+- Keyboard navigation
+- Application icon integration
+- Launch applications directly from search
+- Reusable in-memory application catalog
+
+
+### Spotlight Calculator and Commands
+
+- Built-in mathematical expression calculator
+- Arithmetic, percentages and mathematical functions
+- Copy calculation results to clipboard
+- Predefined Windows system commands
+- Quick access to system settings and folders
+- Confirmation before shutdown or restart
+- No arbitrary command execution
+
+### v0.5.0 Performance Results
+
+Measured during a 60-second performance session:
+
+- Average CPU usage: 0.116%
+- Peak CPU usage: 2.903%
+- Average working memory: 113.16 MB
+- Peak working memory: 128.25 MB
+- Average private memory: 91.49 MB
+
+Further memory optimization is planned for v0.8.0.
+
 ## Installation
 
 Download the latest available build from:
@@ -163,7 +271,7 @@ Performance varies according to hardware and system configuration.
 | v0.2.0 | Native icons and dynamic dock |
 | v0.3.0 | Customizable dock |
 | v0.4.0 | Menu bar and Control Center |
-| v0.5.0 | Spotlight Search |
+| v0.5.0 | Application discovery, icon theming and Spotlight Search |
 | v0.6.0 | Multi-monitor support and auto-hide |
 | v0.7.0 | Themes and settings |
 | v0.8.0 | Performance optimization |
@@ -196,3 +304,15 @@ Samir Rai
 
 AURA is an independent Windows customization project.
 It is not affiliated with Apple or Microsoft.
+
+
+
+
+
+
+
+
+
+
+
+

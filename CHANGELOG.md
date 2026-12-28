@@ -2,6 +2,84 @@
 
 All notable changes to AURA are documented here.
 
+## [0.5.0] - 2026-12-29
+
+### Spotlight
+
+- Native Spotlight search interface
+
+- Built-in Spotlight calculator
+- Mathematical expression parser
+- Percentage and mathematical function support
+- Clipboard integration
+- Predefined system command search
+- System settings shortcuts
+- Shutdown and restart confirmation
+
+- Indexed file and folder search
+- Windows Search integration
+- Unified application and file results
+- File and folder icon support
+- Asynchronous search with debounce
+- Search cancellation and concurrency control
+- Global Spotlight keyboard shortcut
+- Native Windows hotkey registration
+- Spotlight keyboard toggle
+- Automatic hotkey resource cleanup
+- Application search and launching
+- Keyboard result navigation
+- Shared application icon engine
+- Menu bar search integration
+- Reusable application discovery catalog
+
+
+### Added
+
+- Shared application discovery architecture
+- Installed application data model
+- Start Menu application provider
+- Asynchronous application catalog
+- Basic application search
+- Application discovery testing project
+- Windows shortcut resolution service
+- Executable target identification
+- Native application icon extraction
+- Thread-safe in-memory icon cache
+- Native icon handle cleanup
+- Icon extraction diagnostic tests
+- Original vector icon library
+- 15 application-specific themed icon designs
+- Automatic application icon mapping
+- Scalable WPF vector icons
+- Native application icon fallback
+- Dock integration with the application icon engine
+- Automatic third-party icon styling
+- Application-specific icon backgrounds
+- Consistent icon padding and proportions
+- Rounded-square icon transformation
+- Bounded styled icon cache with FIFO eviction
+- Three-level automatic icon selection
+- Extended icon engine diagnostics
+- Native running application detection
+- Visible window filtering
+- Executable-based process grouping
+- Event-driven application monitoring
+- Debounced window notifications
+- Running application diagnostic project
+- Smart Dock synchronization
+- Temporary running application entries
+- Observable running application state
+- Pinned-only configuration persistence
+- Asynchronous running application refresh
+- Native window activation service
+- Visual running application indicators
+- Existing application window activation
+- Temporary application promotion to pinned status
+- Dynamic pin and unpin context menus
+- Pinned-only drag-and-drop protection
+- Browser and Settings executable matching
+- Application name-based dock icon selection
+
 ## [0.4.0]
 
 ### Added
@@ -100,6 +178,18 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
