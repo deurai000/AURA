@@ -1,201 +1,198 @@
 ﻿# AURA
 
-A lightweight, macOS-inspired desktop customization application for Windows.
+![Version](https://img.shields.io/badge/version-0.4.0-blue)
+![Platform](https://img.shields.io/badge/platform-Windows-blue)
+![Framework](https://img.shields.io/badge/.NET-10-purple)
+![Language](https://img.shields.io/badge/language-C%23-green)
+![Status](https://img.shields.io/badge/status-Development-orange)
 
-![Version](https://img.shields.io/badge/version-0.3.0-blue)
-![Platform](https://img.shields.io/badge/platform-Windows-0078D4)
-![Framework](https://img.shields.io/badge/.NET-10-512BD4)
-![Language](https://img.shields.io/badge/language-C%23-239120)
-![Status](https://img.shields.io/badge/status-In%20Development-orange)
-
-## Overview
-
-AURA brings a customizable floating dock and macOS-inspired
-desktop controls to Windows using native desktop technologies.
-
-The project prioritizes responsiveness, low resource usage,
-local configuration and straightforward installation.
+AURA is a lightweight, macOS-inspired desktop customization
+application for Windows, built using C#, WPF and native Windows APIs.
 
 ## Features
 
 ### Floating Dock
 
-- Rounded, translucent dock interface
-- Native Windows application launching
-- macOS-inspired application icons
-- Native icon fallback
-- Smooth icon hover magnification
-- Automatic dock positioning
-- Horizontal scrolling for additional applications
+- Floating desktop application dock
+- Application launching
+- Native Windows application icons
+- Custom themed icons
+- Hover magnification
+- Application pinning and unpinning
+- Drag-and-drop rearrangement
+- Persistent dock configuration
+- Default dock restoration
 
-### Application Management
+### Desktop Menu Bar
 
-- Pin custom executable applications
-- Unpin applications through context menus
-- Drag-and-drop application rearrangement
-- Duplicate application prevention
-- Installed application discovery
-- Default browser detection
-- Restore default dock configuration
+- Independent top menu bar
+- Active application detection
+- Friendly application names
+- Date and time display
+- AURA application menu
+- Dock visibility controls
+- Native Windows AppBar integration
+- Reserved desktop work area
+- DPI-aware menu bar positioning
 
-### Persistent Configuration
+### System Indicators
 
-- Automatically saves pinned applications
-- Preserves application arrangement between sessions
-- Stores configuration locally using JSON
-- Requires no account or cloud service
+- Battery percentage
+- Charging and external power status
+- Low battery warning
+- Network availability
+- System volume
+- Mute status
+- Default audio output device
+
+### Control Center
+
+- System volume adjustment
+- Mute and unmute controls
+- Battery status overview
+- Network status overview
+- Bluetooth settings shortcut
+- Focus settings shortcut
+- Display settings shortcut
+- Windows Settings shortcut
+- Task Manager shortcut
+- Workstation locking
 
 ### Performance
 
-- Native C# and WPF implementation
-- Event-driven application architecture
+- Native WPF interface
+- Event-driven foreground application detection
+- Event-driven network and audio updates
 - Cached application icons
-- No Electron or embedded browser engine
-- No continuous background polling
-- Single-instance protection
+- Periodic clock and battery refresh
+- Coalesced system notifications
+- Explicit resource cleanup
+- No Electron or browser-based runtime
 
 ## Installation
 
-When a Windows executable is available for a release:
+Download the latest available build from:
 
-1. Open the GitHub Releases page.
-2. Download the Windows x64 executable or portable package.
-3. Extract the package if necessary.
-4. Run AURA.exe.
+https://github.com/deurai000/AURA/releases
 
-[GitHub Releases](https://github.com/deurai000/AURA/releases)
+1. Download the Windows x64 portable ZIP.
+2. Extract the archive.
+3. Open AURA.exe.
 
-Self-contained release builds include the required .NET runtime.
-The .NET SDK and Visual Studio Code are not required for end users.
-
-## Usage
-
-| Action | Control |
-| --- | --- |
-| Launch application | Left-click an icon |
-| Pin application | Click the + button |
-| Unpin application | Right-click an icon |
-| Rearrange applications | Drag an icon |
-| Restore defaults | Right-click the options button |
-| Close AURA | Click the close button |
+The self-contained release does not require users to install
+Visual Studio, the .NET SDK or development tools.
 
 ## System Requirements
 
-- Windows x64
-- Windows version supported by .NET 10
-- Standard desktop environment
-
-Windows 11 is the primary development target.
-Other Windows versions require compatibility testing.
+- Windows 11 x64 is the primary target.
+- Other Windows versions require compatibility testing.
+- Administrator privileges are not normally required.
 
 ## Technology Stack
 
 | Technology | Purpose |
-| --- | --- |
+|------------|---------|
 | C# | Application logic |
 | .NET 10 | Application runtime |
 | WPF | Native desktop interface |
 | Win32 API | Windows integration |
+| Windows Shell API | AppBar and application icons |
+| NAudio | Windows Core Audio integration |
 | JSON | Persistent configuration |
+| PowerShell | Development and performance tools |
 | GitHub | Version control and distribution |
 
 ## Project Structure
 
     AURA/
-    |-- src/
-    |   `-- Aura.Desktop/
-    |       |-- Assets/
-    |       |   `-- Icons/
-    |       |       `-- macOS/
-    |       |-- Dock/
-    |       |-- Models/
-    |       |-- Native/
-    |       |-- Services/
-    |       |-- Settings/
-    |       |-- App.xaml
-    |       |-- App.xaml.cs
-    |       |-- MainWindow.xaml
-    |       |-- MainWindow.xaml.cs
-    |       `-- Aura.Desktop.csproj
-    |-- AURA.slnx
-    |-- .gitignore
-    `-- README.md
+    ├── src/
+    │   └── Aura.Desktop/
+    │       ├── Assets/
+    │       ├── Dock/
+    │       ├── MenuBar/
+    │       │   ├── Controls/
+    │       │   ├── Models/
+    │       │   └── Services/
+    │       ├── Models/
+    │       ├── Native/
+    │       ├── Services/
+    │       ├── Settings/
+    │       ├── App.xaml
+    │       └── MainWindow.xaml
+    ├── scripts/
+    ├── README.md
+    ├── CHANGELOG.md
+    └── AURA.slnx
 
 ## Build From Source
 
-Requirements:
-
-- .NET 10 SDK
-- Git
-- Windows
-
-Clone the repository:
+Install the .NET 10 SDK and run:
 
     git clone https://github.com/deurai000/AURA.git
     cd AURA
-
-Build:
-
     dotnet restore
     dotnet build -c Release
-
-Run:
-
     dotnet run --project src/Aura.Desktop -c Release
 
 ## Create a Portable Build
 
     dotnet publish src/Aura.Desktop/Aura.Desktop.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o dist/win-x64
 
-The published application is available in dist/win-x64.
-
 ## Configuration
 
-AURA stores its dock configuration at:
+Dock configuration is stored locally at:
 
     %LOCALAPPDATA%\AURA\dock.json
 
-Configuration is stored locally and is not uploaded to a server.
+## Performance Testing
 
-## Development Roadmap
+Start AURA using a Release build and run:
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Measure-AuraPerformance.ps1 -Duration 60
+
+The script measures CPU usage, working-set memory,
+private memory and process handle counts.
+
+Performance varies according to hardware and system configuration.
+
+## Roadmap
 
 | Version | Milestone |
-| --- | --- |
-| v0.1.0 | Core foundation and floating dock |
+|---------|-----------|
+| v0.1.0 | Core foundation |
 | v0.2.0 | Native icons and dynamic dock |
-| v0.3.0 | Customizable dock and persistent configuration |
-| v0.4.0 | Desktop menu bar and system indicators |
-| v0.5.0 | Spotlight-inspired search |
+| v0.3.0 | Customizable dock |
+| v0.4.0 | Menu bar and Control Center |
+| v0.5.0 | Spotlight Search |
 | v0.6.0 | Multi-monitor support and auto-hide |
-| v0.7.0 | Themes and advanced settings |
-| v0.8.0 | Performance and reliability optimization |
-| v0.9.0 | Installer and automated release builds |
+| v0.7.0 | Themes and settings |
+| v0.8.0 | Performance optimization |
+| v0.9.0 | Installer and automated releases |
 | v1.0.0 | Stable public release |
 
 ## Known Limitations
 
-- Dock positioning currently targets the primary monitor.
-- Custom application selection supports executable files.
-- Application discovery does not cover every installed application.
-- The dock uses transparency rather than native background blur.
-- Icon magnification currently affects individual icons.
-- Custom icons are original macOS-inspired placeholders.
-- Performance and Windows compatibility require further testing.
-- Unsigned executables may trigger Windows SmartScreen warnings.
+- Primary monitor integration only.
+- Network availability does not guarantee internet access.
+- Wi-Fi signal strength is not displayed.
+- Bluetooth, Focus and Display controls open Windows settings.
+- Automatic audio output device switching is limited.
+- Explorer restart recovery is not implemented.
+- Full-screen application compatibility requires further testing.
+- Application discovery is incomplete.
+- Themed icons remain under development.
+- Published executables may trigger Windows SmartScreen.
+- Performance and compatibility testing are ongoing.
 
 ## Contributing
 
-Bug reports, feature requests and contributions are welcome
-through GitHub Issues and Pull Requests.
+Bug reports, feature requests and contributions are welcome.
 
 ## Developer
 
 Samir Rai
 
-[GitHub](https://github.com/deurai000)
-
 ## Disclaimer
 
-AURA is an independent Windows desktop customization project.
-It is not affiliated with, endorsed by or developed by Apple
-or Microsoft.
+AURA is an independent Windows customization project.
+It is not affiliated with Apple or Microsoft.

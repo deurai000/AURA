@@ -2,6 +2,56 @@
 
 All notable changes to AURA are documented here.
 
+## [0.4.0]
+
+### Added
+
+- Independent desktop menu bar
+- Native Windows AppBar integration
+- Reserved desktop work area
+- DPI-aware menu bar positioning
+- Display change notifications
+- Automatic AppBar cleanup
+- Overlay fallback behavior
+- Native foreground application tracking
+- Battery and charging indicators
+- Fully charged battery power indication
+- Periodic battery status refresh
+- Low battery visual warning
+- Network availability indicator
+- Windows Core Audio integration
+- System volume adjustment
+- Integrated Control Center panel
+- Shared audio service integration
+- Battery and network status overview
+- Bluetooth, Focus and Display settings shortcuts
+- Workstation lock control
+- Automatic panel dismissal
+- Event-driven volume notifications
+- Mute and unmute controls
+- Default audio device information
+- Sound settings shortcut
+- Power and network event subscriptions
+- Battery and network settings shortcuts
+- Friendly application name resolution
+- Automatic foreground event hook cleanup
+- AURA application menu
+- Date and time display
+- Show and hide dock controls
+- Windows Settings and Task Manager shortcuts
+
+### Optimized
+
+- Reduced clock timer frequency
+- Coalesced network update notifications
+- Coalesced audio update notifications
+- Improved application shutdown handling
+
+### Development Tools
+
+- Added CPU and memory measurement script
+- Added performance testing documentation
+
 ## [0.3.0]
 
 ### Added
@@ -50,3 +100,12 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
+
+
+
+
+
+
+
+
