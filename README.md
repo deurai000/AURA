@@ -62,6 +62,11 @@ Version 0.4.0 is currently under development.
 ### Desktop Menu Bar
 
 - Independent floating top menu bar
+- Native Windows AppBar integration
+- Reserved screen space for the menu bar
+- DPI-aware menu bar positioning
+- Automatic work area restoration on exit
+- Overlay fallback when AppBar registration fails
 - Event-driven active application detection
 - Friendly application names
 - Battery percentage, charging and external power status
@@ -90,7 +95,7 @@ Version 0.4.0 is currently under development.
 - Windows Settings shortcut
 - Task Manager shortcut
 
-Planned additions include Windows work area integration and further reliability improvements.
+Remaining work includes compatibility, performance and reliability testing.
 
 ## Installation
 
@@ -238,6 +243,7 @@ Samir Rai
 AURA is an independent Windows desktop customization project.
 It is not affiliated with, endorsed by or developed by Apple
 or Microsoft.
+
 
 
 

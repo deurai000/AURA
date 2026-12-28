@@ -14,6 +14,7 @@ namespace Aura.Desktop.MenuBar;
 public partial class MenuBarWindow : Window
 {
     private readonly DispatcherTimer _clockTimer;
+    private AppBarService? _appBar;
 
     private readonly ForegroundApplicationService _foreground
         = new();
@@ -38,6 +39,14 @@ public partial class MenuBarWindow : Window
     {
         PositionMenuBar();
 
+        _appBar = new AppBarService(this, 30);
+
+        if (!_appBar.Register())
+        {
+            _appBar.Dispose();
+            _appBar = null;
+        }
+
         SystemParameters.StaticPropertyChanged +=
             SystemParameters_Changed;
 
@@ -59,6 +68,9 @@ public partial class MenuBarWindow : Window
 
     private void PositionMenuBar()
     {
+        if (_appBar?.IsRegistered == true)
+            return;
+
         Left = 0;
         Top = 0;
         Width = SystemParameters.PrimaryScreenWidth;
@@ -171,6 +183,9 @@ public partial class MenuBarWindow : Window
     protected override void OnClosed(EventArgs e)
     {
         _clockTimer.Stop();
+
+        _appBar?.Dispose();
+        _appBar = null;
         DisposeSystemIndicators();
         _controlCenter?.Close();
         DisposeAudio();
@@ -522,7 +537,21 @@ public partial class MenuBarWindow : Window
         panel.Show();
         panel.Activate();
     }
+
+    protected override void OnClosing(
+        System.ComponentModel.CancelEventArgs e)
+    {
+        base.OnClosing(e);
+
+        if (!e.Cancel)
+        {
+            _appBar?.Dispose();
+            _appBar = null;
+        }
+    }
 }
+
+
 
 
 

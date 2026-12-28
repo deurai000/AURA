@@ -7,6 +7,12 @@ All notable changes to AURA are documented here.
 ### Added
 
 - Independent desktop menu bar
+- Native Windows AppBar integration
+- Reserved desktop work area
+- DPI-aware menu bar positioning
+- Display change notifications
+- Automatic AppBar cleanup
+- Overlay fallback behavior
 - Native foreground application tracking
 - Battery and charging indicators
 - Fully charged battery power indication
@@ -82,6 +88,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 
