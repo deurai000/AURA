@@ -229,6 +229,46 @@
                     </StackPanel>
                 </Button>
 
+                <Button x:Name="ControlCenterButton"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Padding="8,0"
+                        ToolTip="Control Center"
+                        AutomationProperties.Name="Control Center"
+                        Click="OpenControlCenter">
+
+                    <Canvas Width="20" Height="18">
+
+                        <Rectangle Width="18"
+                                   Height="7"
+                                   RadiusX="3.5"
+                                   RadiusY="3.5"
+                                   Stroke="White"
+                                   Canvas.Top="1"/>
+
+                        <Ellipse Width="5"
+                                 Height="5"
+                                 Fill="White"
+                                 Canvas.Left="2"
+                                 Canvas.Top="2"/>
+
+                        <Rectangle Width="18"
+                                   Height="7"
+                                   RadiusX="3.5"
+                                   RadiusY="3.5"
+                                   Stroke="White"
+                                   Canvas.Top="10"/>
+
+                        <Ellipse Width="5"
+                                 Height="5"
+                                 Fill="White"
+                                 Canvas.Left="11"
+                                 Canvas.Top="11"/>
+
+                    </Canvas>
+
+                </Button>
+
 <TextBlock x:Name="ClockText"
                            Foreground="White"
                            FontSize="12"
@@ -241,6 +281,7 @@
         </DockPanel>
     </Border>
 </Window>
+
 
 
 

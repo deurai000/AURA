@@ -74,6 +74,13 @@ Version 0.4.0 is currently under development.
 - Mute and unmute controls
 - Default audio output device information
 - Windows Sound Settings shortcut
+- Integrated Control Center panel
+- Shared system volume and mute controls
+- Battery and network status overview
+- Bluetooth, Focus and Display settings shortcuts
+- Windows Settings and Task Manager shortcuts
+- Workstation locking
+- Automatic Control Center dismissal
 - Battery and network settings shortcuts
 - Event-driven system status updates
 - Native Windows foreground event integration
@@ -83,7 +90,7 @@ Version 0.4.0 is currently under development.
 - Windows Settings shortcut
 - Task Manager shortcut
 
-Planned additions include an integrated Control Center.
+Planned additions include Windows work area integration and further reliability improvements.
 
 ## Installation
 
@@ -231,6 +238,7 @@ Samir Rai
 AURA is an independent Windows desktop customization project.
 It is not affiliated with, endorsed by or developed by Apple
 or Microsoft.
+
 
 
 

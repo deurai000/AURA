@@ -172,6 +172,7 @@ public partial class MenuBarWindow : Window
     {
         _clockTimer.Stop();
         DisposeSystemIndicators();
+        _controlCenter?.Close();
         DisposeAudio();
 
         _foreground.ApplicationChanged -= ForegroundChanged;
@@ -470,7 +471,59 @@ public partial class MenuBarWindow : Window
 
         LaunchSafely("ms-settings:sound");
     }
+
+    private ControlCenterWindow? _controlCenter;
+
+    private void OpenControlCenter(
+        object sender,
+        RoutedEventArgs e)
+    {
+        if (_controlCenter is not null)
+        {
+            _controlCenter.Close();
+            return;
+        }
+
+        VolumePopup.IsOpen = false;
+
+        try
+        {
+            _audio?.Connect();
+            UpdateAudio();
+        }
+        catch
+        {
+            // Control Center remains usable without audio.
+        }
+
+        var panel = new ControlCenterWindow(_audio)
+        {
+            Owner = this,
+            WindowStartupLocation = WindowStartupLocation.Manual
+        };
+
+        Rect workArea = SystemParameters.WorkArea;
+
+        panel.Left = Math.Max(
+            workArea.Left,
+            workArea.Right - panel.Width - 12);
+
+        panel.Top = Math.Max(
+            workArea.Top,
+            Top + ActualHeight + 8);
+
+        panel.Closed += (_, _) =>
+        {
+            _controlCenter = null;
+        };
+
+        _controlCenter = panel;
+
+        panel.Show();
+        panel.Activate();
+    }
 }
+
 
 
 

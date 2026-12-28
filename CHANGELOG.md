@@ -15,6 +15,12 @@ All notable changes to AURA are documented here.
 - Network availability indicator
 - Windows Core Audio integration
 - System volume adjustment
+- Integrated Control Center panel
+- Shared audio service integration
+- Battery and network status overview
+- Bluetooth, Focus and Display settings shortcuts
+- Workstation lock control
+- Automatic panel dismissal
 - Event-driven volume notifications
 - Mute and unmute controls
 - Default audio device information
@@ -76,6 +82,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 
