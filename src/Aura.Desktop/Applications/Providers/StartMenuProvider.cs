@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Aura.Desktop.Applications.Models;
+using Aura.Desktop.Applications.Services;
 
 namespace Aura.Desktop.Applications.Providers;
 
@@ -66,11 +67,14 @@ public sealed class StartMenuProvider : IApplicationProvider
                 if (!seen.Add(path))
                     continue;
 
+                var shortcut = ShortcutResolver.Resolve(path);
+
                 applications.Add(new InstalledApplication
                 {
                     Id = $"startmenu:{path.ToLowerInvariant()}",
                     Name = name,
                     LaunchTarget = path,
+                    ExecutablePath = shortcut?.TargetPath,
                     IconPath = path,
                     Source = ApplicationSource.StartMenu
                 });
@@ -95,3 +99,4 @@ public sealed class StartMenuProvider : IApplicationProvider
                    StringComparison.OrdinalIgnoreCase);
     }
 }
+

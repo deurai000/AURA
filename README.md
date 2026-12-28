@@ -79,6 +79,11 @@ Version 0.5.0 is under development.
 - Current-user and system-wide application detection
 - Shared application catalog
 - Basic application search and ranking
+- Windows shortcut resolution
+- Executable target identification
+- Native application icon extraction
+- In-memory application icon caching
+- Native icon resource cleanup
 
 ### Planned Features
 
@@ -215,4 +220,5 @@ Samir Rai
 
 AURA is an independent Windows customization project.
 It is not affiliated with Apple or Microsoft.
+
 

@@ -12,6 +12,12 @@ All notable changes to AURA are documented here.
 - Asynchronous application catalog
 - Basic application search
 - Application discovery testing project
+- Windows shortcut resolution service
+- Executable target identification
+- Native application icon extraction
+- Thread-safe in-memory icon cache
+- Native icon handle cleanup
+- Icon extraction diagnostic tests
 
 ## [0.4.0]
 
@@ -111,6 +117,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 
