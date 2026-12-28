@@ -44,7 +44,7 @@ public sealed class DockManager
             Name = item.Name,
             Target = item.Target,
             IconPath = item.IconPath,
-            Icon = ApplicationIconEngine.GetIcon(string.Empty, item.Target, item.IconPath)
+            Icon = ApplicationIconEngine.GetIcon(item.Name, item.Target, item.IconPath)
         });
     }
 
@@ -56,12 +56,29 @@ public sealed class DockManager
         if (string.IsNullOrWhiteSpace(target))
             return false;
 
-        if (Items.Any(item =>
+        var existing = Items.FirstOrDefault(item =>
             string.Equals(
                 item.Target,
                 target,
-                StringComparison.OrdinalIgnoreCase)))
-            return false;
+                StringComparison.OrdinalIgnoreCase));
+
+        if (existing is not null)
+        {
+            if (existing.IsPinned)
+                return false;
+
+            existing.IsPinned = true;
+
+            int destination =
+                Items.Count(item => item.IsPinned) - 1;
+
+            Items.Move(
+                Items.IndexOf(existing),
+                destination);
+
+            Save();
+            return true;
+        }
 
         AddItem(new DockItemConfig
         {
@@ -69,6 +86,14 @@ public sealed class DockManager
             Target = target,
             IconPath = iconPath
         });
+
+        int last = Items.Count - 1;
+
+        int pinnedIndex =
+            Items.Count(item => item.IsPinned) - 1;
+
+        if (last != pinnedIndex)
+            Items.Move(last, pinnedIndex);
 
         Save();
         return true;
@@ -78,10 +103,22 @@ public sealed class DockManager
     {
         var item = Items.FirstOrDefault(x => x.Id == id);
 
-        if (item is null)
+        if (item is null || !item.IsPinned)
             return;
 
-        Items.Remove(item);
+        if (item.IsRunning)
+        {
+            item.IsPinned = false;
+
+            Items.Move(
+                Items.IndexOf(item),
+                Items.Count - 1);
+        }
+        else
+        {
+            Items.Remove(item);
+        }
+
         Save();
     }
 
@@ -92,6 +129,10 @@ public sealed class DockManager
             oldIndex >= Items.Count ||
             newIndex >= Items.Count ||
             oldIndex == newIndex)
+            return;
+
+        if (!Items[oldIndex].IsPinned ||
+            !Items[newIndex].IsPinned)
             return;
 
         Items.Move(oldIndex, newIndex);
@@ -173,6 +214,7 @@ public sealed class DockManager
         });
     }
 }
+
 
 
 

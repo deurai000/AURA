@@ -43,6 +43,13 @@ All notable changes to AURA are documented here.
 - Pinned-only configuration persistence
 - Asynchronous running application refresh
 - Native window activation service
+- Visual running application indicators
+- Existing application window activation
+- Temporary application promotion to pinned status
+- Dynamic pin and unpin context menus
+- Pinned-only drag-and-drop protection
+- Browser and Settings executable matching
+- Application name-based dock icon selection
 
 ## [0.4.0]
 
@@ -142,6 +149,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 

@@ -142,10 +142,15 @@
                                         Drop="DockItem_Drop">
 
                                     <Button.ContextMenu>
-                                        <ContextMenu>
-                                            <MenuItem Header="Unpin from AURA"
-                                                      Click="UnpinApplication"/>
-                                        </ContextMenu>
+                                        <ContextMenu Opened="DockContextMenu_Opened">
+    <MenuItem Header="Keep in Dock"
+              Tag="pin"
+              Click="PinRunningApplication"/>
+
+    <MenuItem Header="Remove from Dock"
+              Tag="unpin"
+              Click="UnpinApplication"/>
+</ContextMenu>
                                     </Button.ContextMenu>
 
                                     <Grid>
@@ -170,11 +175,38 @@
                                             </TextBlock.Style>
                                         </TextBlock>
 
-                                        <Image Source="{Binding Icon}"
-                                               Width="52"
-                                               Height="52"
-                                               Stretch="Uniform"
-                                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        <StackPanel Orientation="Vertical"
+            HorizontalAlignment="Center">
+
+    <Image Source="{Binding Icon}"
+           Width="50"
+           Height="50"
+           Stretch="Uniform"
+           RenderOptions.BitmapScalingMode="HighQuality"/>
+
+    <Ellipse Width="4"
+             Height="4"
+             Fill="#F5FFFFFF"
+             Margin="0,3,0,0"
+             HorizontalAlignment="Center">
+
+        <Ellipse.Style>
+            <Style TargetType="Ellipse">
+                <Setter Property="Opacity" Value="0"/>
+
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsRunning}"
+                                 Value="True">
+                        <Setter Property="Opacity"
+                                Value="1"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Ellipse.Style>
+
+    </Ellipse>
+
+</StackPanel>
                                     </Grid>
 
                                 </Button>
@@ -228,3 +260,5 @@
         </Border>
     </Grid>
 </Window>
+
+

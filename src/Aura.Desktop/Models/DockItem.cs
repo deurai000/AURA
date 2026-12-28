@@ -17,7 +17,24 @@ public sealed class DockItem : INotifyPropertyChanged
 
     public ImageSource? Icon { get; init; }
 
-    public bool IsPinned { get; init; } = true;
+    private bool _isPinned = true;
+
+    public bool IsPinned
+    {
+        get => _isPinned;
+        set
+        {
+            if (_isPinned == value)
+                return;
+
+            _isPinned = value;
+
+            PropertyChanged?.Invoke(
+                this,
+                new PropertyChangedEventArgs(
+                    nameof(IsPinned)));
+        }
+    }
 
     private bool _isRunning;
 
@@ -43,3 +60,4 @@ public sealed class DockItem : INotifyPropertyChanged
     public event PropertyChangedEventHandler?
         PropertyChanged;
 }
+

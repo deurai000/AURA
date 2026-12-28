@@ -74,12 +74,24 @@ public partial class MainWindow : Window
         object sender,
         RoutedEventArgs e)
     {
-        if (sender is Button button &&
-            button.Tag is string target)
+        if (sender is not Button button ||
+            button.DataContext is not DockItem item)
+            return;
+
+        ExecuteSafely(() =>
         {
-            ExecuteSafely(() =>
-                LauncherService.Launch(target));
-        }
+            if (item.IsRunning &&
+                item.WindowHandle != IntPtr.Zero)
+            {
+                WindowActivationService.Activate(
+                    item.WindowHandle);
+
+                RefreshRunningApplications();
+                return;
+            }
+
+            LauncherService.Launch(item.Target);
+        });
     }
 
     private void PinApplication(
@@ -195,7 +207,7 @@ public partial class MainWindow : Window
         MouseEventArgs e)
     {
         if (_dragInProgress ||
-            _draggedItem is null ||
+            _draggedItem is null || !_draggedItem.IsPinned ||
             e.LeftButton != MouseButtonState.Pressed)
             return;
 
@@ -234,9 +246,14 @@ public partial class MainWindow : Window
         object sender,
         DragEventArgs e)
     {
-        e.Effects = e.Data.GetDataPresent("AURA.DockItem")
-            ? DragDropEffects.Move
-            : DragDropEffects.None;
+        e.Effects =
+            e.Data.GetDataPresent("AURA.DockItem") &&
+            sender is Button targetButton &&
+            targetButton.DataContext is DockItem targetItem &&
+            targetItem.IsPinned &&
+            _draggedItem?.IsPinned == true
+                ? DragDropEffects.Move
+                : DragDropEffects.None;
 
         if (sender is Button button)
         {
@@ -275,7 +292,7 @@ public partial class MainWindow : Window
 
         int newIndex = DockItems.IndexOf(target);
 
-        if (oldIndex >= 0 && newIndex >= 0)
+        if (oldIndex >= 0 && newIndex >= 0 && DockItems[oldIndex].IsPinned && target.IsPinned)
         {
             ExecuteSafely(() =>
                 _dock.Move(oldIndex, newIndex));
@@ -368,7 +385,61 @@ public partial class MainWindow : Window
         _runningMonitor.Dispose();
         _runningMonitor = null;
     }
+
+    private void PinRunningApplication(
+        object sender,
+        RoutedEventArgs e)
+    {
+        if (sender is not MenuItem menu ||
+            menu.Parent is not ContextMenu context ||
+            context.PlacementTarget is not Button button ||
+            button.DataContext is not DockItem item)
+            return;
+
+        ExecuteSafely(() =>
+        {
+            _dock.Pin(
+                item.Name,
+                item.Target,
+                item.IconPath);
+        });
+    }
+
+    private void DockContextMenu_Opened(
+        object sender,
+        RoutedEventArgs e)
+    {
+        if (sender is not ContextMenu menu ||
+            menu.PlacementTarget is not Button button ||
+            button.DataContext is not DockItem item)
+            return;
+
+        foreach (var entry in menu.Items)
+        {
+            if (entry is not MenuItem option)
+                continue;
+
+            if (option.Tag is string action)
+            {
+                option.Visibility = action switch
+                {
+                    "pin" => item.IsPinned
+                        ? Visibility.Collapsed
+                        : Visibility.Visible,
+
+                    "unpin" => item.IsPinned
+                        ? Visibility.Visible
+                        : Visibility.Collapsed,
+
+                    _ => Visibility.Visible
+                };
+            }
+        }
+    }
 }
+
+
+
 
 
 

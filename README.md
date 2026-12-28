@@ -128,6 +128,12 @@ Version 0.5.0 is under development.
 - Background application enumeration
 - Automatic removal of closed temporary applications
 - Running application state tracking
+- Visual running application indicators
+- Existing window activation
+- Temporary application pinning
+- Dynamic application context menus
+- Pinned-only dock rearrangement
+- Browser executable matching
 
 ## Installation
 
@@ -256,6 +262,7 @@ Samir Rai
 
 AURA is an independent Windows customization project.
 It is not affiliated with Apple or Microsoft.
+
 
 
 

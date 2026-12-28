@@ -80,6 +80,21 @@ public static class SmartDockService
     {
         string target = item.Target;
 
+        if ((target.StartsWith(
+                "https://",
+                StringComparison.OrdinalIgnoreCase) ||
+             target.StartsWith(
+                "http://",
+                StringComparison.OrdinalIgnoreCase) ||
+             target.StartsWith(
+                "ms-settings:",
+                StringComparison.OrdinalIgnoreCase)) &&
+            !string.IsNullOrWhiteSpace(item.IconPath) &&
+            File.Exists(item.IconPath))
+        {
+            target = item.IconPath;
+        }
+
         if (target.EndsWith(
             ".lnk",
             StringComparison.OrdinalIgnoreCase))
@@ -103,4 +118,5 @@ public static class SmartDockService
         return target;
     }
 }
+
 
