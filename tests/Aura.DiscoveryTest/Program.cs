@@ -1,7 +1,5 @@
 ﻿using System;
-using System.IO;
 using System.Diagnostics;
-using System.Threading;
 using Aura.Desktop.Applications.Services;
 using Aura.Desktop.Applications.Icons;
 
@@ -12,58 +10,61 @@ internal static class Program
     {
         var catalog = new ApplicationCatalog();
 
-        var stopwatch = Stopwatch.StartNew();
-
         catalog.RefreshAsync().GetAwaiter().GetResult();
 
-        stopwatch.Stop();
+        int themed = 0;
+        int automatic = 0;
+        int fallback = 0;
 
-        Console.WriteLine("AURA Application Discovery");
-        Console.WriteLine("==========================");
-
-        Console.WriteLine(
-            $"Applications: {catalog.Applications.Count}");
-
-        Console.WriteLine(
-            $"Discovery time: {stopwatch.ElapsedMilliseconds} ms");
-
-        int extracted = 0;
-        int missing = 0;
-
-        stopwatch.Restart();
+        var stopwatch = Stopwatch.StartNew();
 
         foreach (var app in catalog.Applications)
         {
-            var icon = NativeApplicationIconService.GetIcon(app);
+            string? key = ApplicationIconMap.Resolve(app);
 
-            if (icon is not null)
-                extracted++;
+            var nativeIcon = key is null
+                ? NativeApplicationIconService.GetIcon(app)
+                : null;
+
+            var icon = ApplicationIconEngine.GetIcon(app);
+
+            string type;
+
+            if (key is not null)
+            {
+                themed++;
+                type = "Themed";
+            }
+            else if (nativeIcon is not null)
+            {
+                automatic++;
+                type = "Native / Automatic";
+            }
             else
-                missing++;
-
-            string executable = string.IsNullOrWhiteSpace(
-                app.ExecutablePath)
-                ? "Unknown"
-                : Path.GetFileName(app.ExecutablePath);
+            {
+                fallback++;
+                type = "Fallback";
+            }
 
             Console.WriteLine(
-                $"{app.Name} | {executable} | " +
-                $"Icon: {(icon is null ? "Missing" : "OK")}");
+                $"{app.Name} | {type} | Frozen: {icon.IsFrozen}");
         }
 
         stopwatch.Stop();
 
         Console.WriteLine();
-        Console.WriteLine("Icon Extraction Summary");
-        Console.WriteLine("=======================");
+        Console.WriteLine("AURA Icon Engine Summary");
+        Console.WriteLine("========================");
 
-        Console.WriteLine($"Extracted: {extracted}");
-        Console.WriteLine($"Missing: {missing}");
+        Console.WriteLine($"Applications: {catalog.Applications.Count}");
+        Console.WriteLine($"Themed: {themed}");
+        Console.WriteLine($"Native / Automatic: {automatic}");
+        Console.WriteLine($"Fallback: {fallback}");
 
         Console.WriteLine(
-            $"Cached: {NativeApplicationIconService.CachedIconCount}");
+            $"Styled icon cache: {AutomaticIconStyler.CachedIconCount}");
 
         Console.WriteLine(
-            $"Extraction time: {stopwatch.ElapsedMilliseconds} ms");
+            $"Processing time: {stopwatch.ElapsedMilliseconds} ms");
     }
 }

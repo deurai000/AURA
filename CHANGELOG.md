@@ -24,6 +24,13 @@ All notable changes to AURA are documented here.
 - Scalable WPF vector icons
 - Native application icon fallback
 - Dock integration with the application icon engine
+- Automatic third-party icon styling
+- Application-specific icon backgrounds
+- Consistent icon padding and proportions
+- Rounded-square icon transformation
+- Bounded styled icon cache with FIFO eviction
+- Three-level automatic icon selection
+- Extended icon engine diagnostics
 
 ## [0.4.0]
 
@@ -123,6 +130,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 
