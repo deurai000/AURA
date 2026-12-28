@@ -7,6 +7,15 @@ All notable changes to AURA are documented here.
 ### Spotlight
 
 - Native Spotlight search interface
+
+- Built-in Spotlight calculator
+- Mathematical expression parser
+- Percentage and mathematical function support
+- Clipboard integration
+- Predefined system command search
+- System settings shortcuts
+- Shutdown and restart confirmation
+
 - Indexed file and folder search
 - Windows Search integration
 - Unified application and file results
@@ -169,6 +178,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 

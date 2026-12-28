@@ -90,6 +90,25 @@ public partial class SpotlightWindow : Window
             if (_closed || token.IsCancellationRequested)
                 return;
 
+            if (CalculatorService.TryCalculate(
+                query, out string calculation))
+            {
+                results.Insert(0, new SpotlightResult
+                {
+                    Name = calculation,
+                    Target = calculation,
+                    Description = query + " - Enter to copy",
+                    Type = SpotlightResultType.Calculation,
+                    Icon = ThemedIconLibrary.GetIcon("calculator")
+                });
+
+                DisplayResults(results);
+                return;
+            }
+
+            results.InsertRange(
+                0, QuickCommandService.Search(query));
+
             DisplayResults(results);
 
             if (query.Length < 2)
@@ -216,7 +235,25 @@ public partial class SpotlightWindow : Window
 
         try
         {
-            LauncherService.Launch(result.Target);
+            switch (result.Type)
+            {
+                case SpotlightResultType.Calculation:
+
+                    Clipboard.SetText(result.Target);
+                    StatusText.Text = "Result copied to clipboard";
+                    return;
+
+                case SpotlightResultType.Command:
+
+                    Close();
+                    QuickCommandService.Execute(result.Target);
+                    return;
+
+                default:
+
+                    LauncherService.Launch(result.Target);
+                    break;
+            }
 
             if (!_closed)
                 Close();
@@ -225,6 +262,8 @@ public partial class SpotlightWindow : Window
         {
             if (!_closed)
                 StatusText.Text = ex.Message;
+            else
+                MessageBox.Show(ex.Message, "AURA Spotlight");
         }
     }
 
@@ -250,4 +289,5 @@ public partial class SpotlightWindow : Window
         base.OnClosed(e);
     }
 }
+
 

@@ -6,7 +6,9 @@ public enum SpotlightResultType
 {
     Application,
     File,
-    Folder
+    Folder,
+    Calculation,
+    Command
 }
 
 public sealed class SpotlightResult

@@ -154,6 +154,17 @@ Version 0.5.0 is under development.
 - Launch applications directly from search
 - Reusable in-memory application catalog
 
+
+### Spotlight Calculator and Commands
+
+- Built-in mathematical expression calculator
+- Arithmetic, percentages and mathematical functions
+- Copy calculation results to clipboard
+- Predefined Windows system commands
+- Quick access to system settings and folders
+- Confirmation before shutdown or restart
+- No arbitrary command execution
+
 ## Installation
 
 Download the latest available build from:
@@ -281,6 +292,7 @@ Samir Rai
 
 AURA is an independent Windows customization project.
 It is not affiliated with Apple or Microsoft.
+
 
 
 
