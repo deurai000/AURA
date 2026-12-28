@@ -1,7 +1,7 @@
 ﻿<Window x:Class="Aura.Desktop.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="AURA Dock"
+        Title="AURA"
         SizeToContent="WidthAndHeight"
         WindowStyle="None"
         ResizeMode="NoResize"
@@ -9,55 +9,65 @@
         Background="Transparent"
         ShowInTaskbar="False"
         Topmost="True"
-        Loaded="Window_Loaded">
+        Loaded="Window_Loaded"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
 
     <Window.Resources>
-        <Style TargetType="Button">
-            <Setter Property="Width"
-                    Value="58"/>
-            <Setter Property="Height"
-                    Value="58"/>
-            <Setter Property="Margin"
-                    Value="5"/>
-            <Setter Property="Background"
-                    Value="Transparent"/>
-            <Setter Property="Cursor"
-                    Value="Hand"/>
-            <Setter Property="RenderTransformOrigin"
-                    Value="0.5,0.8"/>
+
+        <Style x:Key="DockButton"
+               TargetType="Button">
+
+            <Setter Property="Width" Value="60"/>
+            <Setter Property="Height" Value="60"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,1"/>
 
             <Setter Property="RenderTransform">
                 <Setter.Value>
-                    <ScaleTransform ScaleX="1"
-                                    ScaleY="1"/>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
                 </Setter.Value>
             </Setter>
 
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}"
+                        <Border x:Name="ButtonSurface"
+                                Background="{TemplateBinding Background}"
                                 CornerRadius="12">
                             <ContentPresenter
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"/>
                         </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonSurface"
+                                        Property="Opacity"
+                                        Value="0.7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
 
             <Style.Triggers>
+
                 <EventTrigger RoutedEvent="MouseEnter">
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimation
                                 Storyboard.TargetProperty="RenderTransform.ScaleX"
-                                To="1.18"
-                                Duration="0:0:0.12"/>
+                                To="1.22"
+                                Duration="0:0:0.15"/>
                             <DoubleAnimation
                                 Storyboard.TargetProperty="RenderTransform.ScaleY"
-                                To="1.18"
-                                Duration="0:0:0.12"/>
+                                To="1.22"
+                                Duration="0:0:0.15"/>
                         </Storyboard>
                     </BeginStoryboard>
                 </EventTrigger>
@@ -68,113 +78,153 @@
                             <DoubleAnimation
                                 Storyboard.TargetProperty="RenderTransform.ScaleX"
                                 To="1"
-                                Duration="0:0:0.12"/>
+                                Duration="0:0:0.15"/>
                             <DoubleAnimation
                                 Storyboard.TargetProperty="RenderTransform.ScaleY"
                                 To="1"
-                                Duration="0:0:0.12"/>
+                                Duration="0:0:0.15"/>
                         </Storyboard>
                     </BeginStoryboard>
                 </EventTrigger>
+
             </Style.Triggers>
         </Style>
+
     </Window.Resources>
 
-    <Border Background="#DD20242C"
-            CornerRadius="22"
-            BorderBrush="#55FFFFFF"
-            BorderThickness="1"
-            Padding="12">
+    <Grid Margin="6,20,6,6">
 
-        <StackPanel Orientation="Horizontal">
+        <Border CornerRadius="22"
+                Padding="8,5"
+                BorderThickness="1"
+                BorderBrush="#65FFFFFF">
 
-            <ItemsControl ItemsSource="{Binding DockItems}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal"/>
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0"
+                                     EndPoint="0,1">
+                    <GradientStop Color="#D05B6069" Offset="0"/>
+                    <GradientStop Color="#D0252931" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
 
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Button Tag="{Binding Target}"
-                                ToolTip="{Binding Name}"
-                                AutomationProperties.Name="{Binding Name}"
-                                Click="LaunchApp"
-PreviewMouseLeftButtonDown="DockItem_MouseDown"
-PreviewMouseMove="DockItem_MouseMove"
-AllowDrop="True"
-DragOver="DockItem_DragOver"
-Drop="DockItem_Drop">
-                            <Button.ContextMenu>
-                                <ContextMenu>
-                                    <MenuItem Header="Unpin from AURA"
-                                              Click="UnpinApplication"/>
-                                </ContextMenu>
-                            </Button.ContextMenu>
-                            <Grid>
-                                <TextBlock Text="{Binding Name}"
-                                           Foreground="White"
-                                           FontSize="10"
-                                           TextWrapping="Wrap"
-                                           TextAlignment="Center">
-                                    <TextBlock.Style>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="Visibility"
-                                                    Value="Collapsed"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding Icon}"
-                                                             Value="{x:Null}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <ScrollViewer Grid.Column="0"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Disabled"
+                              CanContentScroll="False">
+
+                    <ItemsControl ItemsSource="{Binding DockItems}">
+
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+
+                                <Button Style="{StaticResource DockButton}"
+                                        Tag="{Binding Target}"
+                                        ToolTip="{Binding Name}"
+                                        AutomationProperties.Name="{Binding Name}"
+                                        Click="LaunchApp"
+                                        PreviewMouseLeftButtonDown="DockItem_MouseDown"
+                                        PreviewMouseMove="DockItem_MouseMove"
+                                        AllowDrop="True"
+                                        DragOver="DockItem_DragOver"
+                                        DragLeave="DockItem_DragLeave"
+                                        Drop="DockItem_Drop">
+
+                                    <Button.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="Unpin from AURA"
+                                                      Click="UnpinApplication"/>
+                                        </ContextMenu>
+                                    </Button.ContextMenu>
+
+                                    <Grid>
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontSize="10"
+                                                   TextWrapping="Wrap"
+                                                   TextAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="White">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
                                                     <Setter Property="Visibility"
-                                                            Value="Visible"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                </TextBlock>
+                                                            Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Icon}"
+                                                                     Value="{x:Null}">
+                                                            <Setter Property="Visibility"
+                                                                    Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
 
-                                <Image Source="{Binding Icon}"
-                                       Width="48"
-                                       Height="48"
-                                       Stretch="Uniform"/>
-                            </Grid>
-                        </Button>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+                                        <Image Source="{Binding Icon}"
+                                               Width="52"
+                                               Height="52"
+                                               Stretch="Uniform"
+                                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    </Grid>
 
-            <Border Width="1"
-                    Background="#55FFFFFF"
-                    Margin="8,10"/>
+                                </Button>
 
-            <Button Content="+"
-                    Foreground="White"
-                    FontSize="28"
-                    ToolTip="Pin application"
-                    Click="PinApplication"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
 
-            <Button Content="..."
-                    Foreground="White"
-                    FontSize="20"
-                    ToolTip="Dock options">
-                <Button.ContextMenu>
-                    <ContextMenu>
-                        <MenuItem Header="Restore default dock"
-                                  Click="RestoreDefaults"/>
-                    </ContextMenu>
-                </Button.ContextMenu>
-            </Button>
+                    </ItemsControl>
 
-            <Button Content="×"
-                    Foreground="White"
-                    FontSize="28"
-                    ToolTip="Exit AURA"
-                    AutomationProperties.Name="Exit AURA"
-                    Click="ExitApp"/>
+                </ScrollViewer>
 
-        </StackPanel>
-    </Border>
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal">
+
+                    <Border Width="1"
+                            Background="#55FFFFFF"
+                            Margin="7,10"/>
+
+                    <Button Style="{StaticResource DockButton}"
+                            Content="+"
+                            Width="38"
+                            FontSize="27"
+                            ToolTip="Pin application"
+                            Click="PinApplication"/>
+
+                    <Button Style="{StaticResource DockButton}"
+                            Content="..."
+                            Width="38"
+                            FontSize="21"
+                            ToolTip="Right-click for dock options">
+
+                        <Button.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Restore default dock"
+                                          Click="RestoreDefaults"/>
+                            </ContextMenu>
+                        </Button.ContextMenu>
+
+                    </Button>
+
+                    <Button Style="{StaticResource DockButton}"
+                            Content="&#x00D7;"
+                            Width="38"
+                            FontSize="25"
+                            ToolTip="Close AURA"
+                            Click="ExitApp"/>
+
+                </StackPanel>
+
+            </Grid>
+        </Border>
+    </Grid>
 </Window>
-
-
-

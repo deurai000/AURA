@@ -1,4 +1,5 @@
-﻿using System.Windows.Input;
+﻿using System.Windows.Media;
+using System.Windows.Input;
 using System;
 using System.IO;
 using System.Collections.ObjectModel;
@@ -234,6 +235,14 @@ public partial class MainWindow : Window
             ? DragDropEffects.Move
             : DragDropEffects.None;
 
+        if (sender is Button button)
+        {
+            if (e.Effects == DragDropEffects.Move)
+                button.Background = Brushes.DodgerBlue;
+            else
+                button.ClearValue(Control.BackgroundProperty);
+        }
+
         e.Handled = true;
     }
 
@@ -241,6 +250,9 @@ public partial class MainWindow : Window
         object sender,
         DragEventArgs e)
     {
+        if (sender is Button dropButton)
+            dropButton.ClearValue(Control.BackgroundProperty);
+
         if (!e.Data.GetDataPresent("AURA.DockItem") ||
             sender is not Button button ||
             button.DataContext is not DockItem target ||
@@ -268,5 +280,14 @@ public partial class MainWindow : Window
 
         e.Handled = true;
     }
+
+    private void DockItem_DragLeave(
+        object sender,
+        DragEventArgs e)
+    {
+        if (sender is Button button)
+            button.ClearValue(Control.BackgroundProperty);
+    }
 }
+
 
