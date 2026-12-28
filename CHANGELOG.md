@@ -7,6 +7,10 @@ All notable changes to AURA are documented here.
 ### Spotlight
 
 - Native Spotlight search interface
+- Global Spotlight keyboard shortcut
+- Native Windows hotkey registration
+- Spotlight keyboard toggle
+- Automatic hotkey resource cleanup
 - Application search and launching
 - Keyboard result navigation
 - Shared application icon engine
@@ -159,6 +163,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 

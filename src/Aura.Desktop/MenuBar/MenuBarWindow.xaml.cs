@@ -1,4 +1,5 @@
-﻿using Aura.Desktop.Spotlight;
+﻿using Aura.Desktop.Native;
+using Aura.Desktop.Spotlight;
 using System.Windows.Media;
 using System.Net.NetworkInformation;
 using Microsoft.Win32;
@@ -38,6 +39,7 @@ public partial class MenuBarWindow : Window
         object sender,
         RoutedEventArgs e)
     {
+        InitializeSpotlightHotkey();
         PositionMenuBar();
 
         _appBar = new AppBarService(this, 30);
@@ -183,6 +185,7 @@ public partial class MenuBarWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        DisposeSpotlightHotkey();
         _clockTimer.Stop();
 
         _appBar?.Dispose();
@@ -598,7 +601,39 @@ private void UpdateAudio()
         window.Show();
         window.Activate();
     }
+
+    private readonly GlobalHotkeyService
+        _spotlightHotkey = new();
+
+    private void InitializeSpotlightHotkey()
+    {
+        _spotlightHotkey.HotkeyPressed += ToggleSpotlight;
+
+        if (!_spotlightHotkey.Register(this))
+        {
+            System.Diagnostics.Debug.WriteLine(
+                "AURA: Alt+Space is unavailable.");
+        }
+    }
+
+    private void ToggleSpotlight()
+    {
+        if (_spotlight is not null)
+        {
+            _spotlight.Close();
+            return;
+        }
+
+        OpenSpotlight(this, new RoutedEventArgs());
+    }
+
+    private void DisposeSpotlightHotkey()
+    {
+        _spotlightHotkey.HotkeyPressed -= ToggleSpotlight;
+        _spotlightHotkey.Dispose();
+    }
 }
+
 
 
 

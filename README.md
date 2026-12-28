@@ -138,6 +138,9 @@ Version 0.5.0 is under development.
 ### Spotlight Search
 
 - Native floating application search interface
+- Global Alt + Space shortcut
+- Event-driven native hotkey registration
+- Automatic shortcut cleanup on exit
 - Automatic installed application discovery
 - Instant application name filtering
 - Keyboard navigation
@@ -272,6 +275,7 @@ Samir Rai
 
 AURA is an independent Windows customization project.
 It is not affiliated with Apple or Microsoft.
+
 
 
 
