@@ -1,0 +1,52 @@
+﻿# Changelog
+
+All notable changes to AURA are documented here.
+
+## [0.3.0]
+
+### Added
+
+- Persistent JSON dock configuration
+- Application pinning and unpinning
+- Custom application selection
+- Right-click context menus
+- Drag-and-drop rearrangement
+- Duplicate application prevention
+- Restore default dock functionality
+- macOS-inspired icon theme engine
+- Embedded custom icon assets
+- Horizontal dock scrolling
+- Visual drag feedback
+
+### Changed
+
+- Translucent dock appearance
+- Icon sizing and hover magnification
+- Dock configuration architecture
+- Automatic dock positioning
+- Project documentation
+
+## [0.2.0]
+
+### Added
+
+- Dynamic dock items
+- Native Windows application icons
+- Application discovery service
+- Default browser detection
+- Icon caching
+- Hover animations
+
+### Changed
+
+- Dock positioning and screen boundary handling
+
+## [0.1.0]
+
+### Added
+
+- Native WPF application foundation
+- Floating desktop dock
+- Application shortcuts
+- Single-instance protection
+- Self-contained Windows publishing configuration
