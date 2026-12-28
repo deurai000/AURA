@@ -1,6 +1,6 @@
-﻿
-using System.Threading;
+﻿using System.Threading;
 using System.Windows;
+using Aura.Desktop.MenuBar;
 
 namespace Aura.Desktop;
 
@@ -8,14 +8,15 @@ public partial class App : Application
 {
     private Mutex? _mutex;
     private bool _ownsMutex;
+    private MenuBarWindow? _menuBar;
 
-    protected override void OnStartup(StartupEventArgs e)
+    protected override void OnStartup(
+        StartupEventArgs e)
     {
         _mutex = new Mutex(
             true,
             @"Local\AURA.Desktop.SingleInstance",
-            out _ownsMutex
-        );
+            out _ownsMutex);
 
         if (!_ownsMutex)
         {
@@ -24,6 +25,15 @@ public partial class App : Application
         }
 
         base.OnStartup(e);
+
+        Dispatcher.BeginInvoke(new System.Action(() =>
+        {
+            if (MainWindow is null)
+                return;
+
+            _menuBar = new MenuBarWindow();
+            _menuBar.Show();
+        }));
     }
 
     protected override void OnExit(ExitEventArgs e)

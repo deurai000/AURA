@@ -54,6 +54,23 @@ local configuration and straightforward installation.
 - No continuous background polling
 - Single-instance protection
 
+
+## Development Preview
+
+Version 0.4.0 is currently under development.
+
+### Desktop Menu Bar
+
+- Independent floating top menu bar
+- AURA application menu
+- Local date and time
+- Show and hide dock controls
+- Windows Settings shortcut
+- Task Manager shortcut
+
+Planned additions include active application detection,
+battery status, network status and audio controls.
+
 ## Installation
 
 When a Windows executable is available for a release:
@@ -199,3 +216,4 @@ Samir Rai
 AURA is an independent Windows desktop customization project.
 It is not affiliated with, endorsed by or developed by Apple
 or Microsoft.
+

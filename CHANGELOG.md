@@ -2,6 +2,16 @@
 
 All notable changes to AURA are documented here.
 
+## [0.4.0] - In Development
+
+### Added
+
+- Independent desktop menu bar
+- AURA application menu
+- Date and time display
+- Show and hide dock controls
+- Windows Settings and Task Manager shortcuts
+
 ## [0.3.0]
 
 ### Added
@@ -50,3 +60,4 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
