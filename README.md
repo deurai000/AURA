@@ -84,6 +84,12 @@ Version 0.5.0 is under development.
 - Native application icon extraction
 - In-memory application icon caching
 - Native icon resource cleanup
+- Original vector icon library
+- Automatic executable-based icon mapping
+- Application name-based icon mapping
+- Native icon fallback
+- Cached scalable themed icons
+- Dock integration with the new icon engine
 
 ### Planned Features
 
@@ -220,5 +226,6 @@ Samir Rai
 
 AURA is an independent Windows customization project.
 It is not affiliated with Apple or Microsoft.
+
 
 

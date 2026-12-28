@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Aura.Desktop.Applications.Icons;
+using System;
 using System.IO;
 using System.Linq;
 using System.Collections.ObjectModel;
@@ -43,7 +44,7 @@ public sealed class DockManager
             Name = item.Name,
             Target = item.Target,
             IconPath = item.IconPath,
-            Icon = ThemeIconService.GetIcon(item.Target, item.IconPath)
+            Icon = ApplicationIconEngine.GetIcon(string.Empty, item.Target, item.IconPath)
         });
     }
 
@@ -172,4 +173,5 @@ public sealed class DockManager
         });
     }
 }
+
 

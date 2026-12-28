@@ -18,6 +18,12 @@ All notable changes to AURA are documented here.
 - Thread-safe in-memory icon cache
 - Native icon handle cleanup
 - Icon extraction diagnostic tests
+- Original vector icon library
+- 15 application-specific themed icon designs
+- Automatic application icon mapping
+- Scalable WPF vector icons
+- Native application icon fallback
+- Dock integration with the application icon engine
 
 ## [0.4.0]
 
@@ -117,6 +123,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 
