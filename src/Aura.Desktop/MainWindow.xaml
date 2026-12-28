@@ -100,7 +100,12 @@
                         <Button Tag="{Binding Target}"
                                 ToolTip="{Binding Name}"
                                 AutomationProperties.Name="{Binding Name}"
-                                Click="LaunchApp">
+                                Click="LaunchApp"
+PreviewMouseLeftButtonDown="DockItem_MouseDown"
+PreviewMouseMove="DockItem_MouseMove"
+AllowDrop="True"
+DragOver="DockItem_DragOver"
+Drop="DockItem_Drop">
                             <Button.ContextMenu>
                                 <ContextMenu>
                                     <MenuItem Header="Unpin from AURA"
@@ -170,4 +175,5 @@
         </StackPanel>
     </Border>
 </Window>
+
 

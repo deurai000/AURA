@@ -1,4 +1,5 @@
-﻿using System;
+﻿using System.Windows.Input;
+using System;
 using System.IO;
 using System.Collections.ObjectModel;
 using System.Windows;
@@ -170,4 +171,102 @@ public partial class MainWindow : Window
 
         base.OnClosed(e);
     }
+
+    private Point _dragStart;
+    private DockItem? _draggedItem;
+    private bool _dragInProgress;
+
+    private void DockItem_MouseDown(
+        object sender,
+        MouseButtonEventArgs e)
+    {
+        _dragStart = e.GetPosition(this);
+
+        _draggedItem =
+            (sender as Button)?.DataContext as DockItem;
+    }
+
+    private void DockItem_MouseMove(
+        object sender,
+        MouseEventArgs e)
+    {
+        if (_dragInProgress ||
+            _draggedItem is null ||
+            e.LeftButton != MouseButtonState.Pressed)
+            return;
+
+        Point position = e.GetPosition(this);
+
+        if (Math.Abs(position.X - _dragStart.X) <
+                SystemParameters.MinimumHorizontalDragDistance &&
+            Math.Abs(position.Y - _dragStart.Y) <
+                SystemParameters.MinimumVerticalDragDistance)
+            return;
+
+        if (sender is not Button button)
+            return;
+
+        var data = new DataObject(
+            "AURA.DockItem",
+            _draggedItem.Id);
+
+        _dragInProgress = true;
+
+        try
+        {
+            DragDrop.DoDragDrop(
+                button,
+                data,
+                DragDropEffects.Move);
+        }
+        finally
+        {
+            _dragInProgress = false;
+            _draggedItem = null;
+        }
+    }
+
+    private void DockItem_DragOver(
+        object sender,
+        DragEventArgs e)
+    {
+        e.Effects = e.Data.GetDataPresent("AURA.DockItem")
+            ? DragDropEffects.Move
+            : DragDropEffects.None;
+
+        e.Handled = true;
+    }
+
+    private void DockItem_Drop(
+        object sender,
+        DragEventArgs e)
+    {
+        if (!e.Data.GetDataPresent("AURA.DockItem") ||
+            sender is not Button button ||
+            button.DataContext is not DockItem target ||
+            e.Data.GetData("AURA.DockItem") is not string sourceId)
+            return;
+
+        int oldIndex = -1;
+
+        for (int i = 0; i < DockItems.Count; i++)
+        {
+            if (DockItems[i].Id == sourceId)
+            {
+                oldIndex = i;
+                break;
+            }
+        }
+
+        int newIndex = DockItems.IndexOf(target);
+
+        if (oldIndex >= 0 && newIndex >= 0)
+        {
+            ExecuteSafely(() =>
+                _dock.Move(oldIndex, newIndex));
+        }
+
+        e.Handled = true;
+    }
 }
+
