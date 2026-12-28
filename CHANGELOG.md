@@ -13,6 +13,12 @@ All notable changes to AURA are documented here.
 - Periodic battery status refresh
 - Low battery visual warning
 - Network availability indicator
+- Windows Core Audio integration
+- System volume adjustment
+- Event-driven volume notifications
+- Mute and unmute controls
+- Default audio device information
+- Sound settings shortcut
 - Power and network event subscriptions
 - Battery and network settings shortcuts
 - Friendly application name resolution
@@ -70,6 +76,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 

@@ -68,6 +68,12 @@ Version 0.4.0 is currently under development.
 - Low battery indication
 - Automatic battery indicator hiding on desktop PCs
 - Network availability indication
+- Windows Core Audio integration
+- System volume indicator
+- Interactive volume adjustment
+- Mute and unmute controls
+- Default audio output device information
+- Windows Sound Settings shortcut
 - Battery and network settings shortcuts
 - Event-driven system status updates
 - Native Windows foreground event integration
@@ -77,7 +83,7 @@ Version 0.4.0 is currently under development.
 - Windows Settings shortcut
 - Task Manager shortcut
 
-Planned additions include audio controls and quick system controls.
+Planned additions include an integrated Control Center.
 
 ## Installation
 
@@ -122,6 +128,7 @@ Other Windows versions require compatibility testing.
 | WPF | Native desktop interface |
 | Win32 API | Windows integration |
 | JSON | Persistent configuration |
+| NAudio | Windows Core Audio integration |
 | GitHub | Version control and distribution |
 
 ## Project Structure
@@ -224,6 +231,7 @@ Samir Rai
 AURA is an independent Windows desktop customization project.
 It is not affiliated with, endorsed by or developed by Apple
 or Microsoft.
+
 
 
 

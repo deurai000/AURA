@@ -29,6 +29,10 @@
     <Resource Include="Assets/Icons/macOS/*.png" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
 </Project>
 
 

@@ -43,6 +43,7 @@ public partial class MenuBarWindow : Window
 
         _clockTimer.Start();
         InitializeSystemIndicators();
+        InitializeAudio();
 
         _foreground.ApplicationChanged += ForegroundChanged;
 
@@ -171,6 +172,7 @@ public partial class MenuBarWindow : Window
     {
         _clockTimer.Stop();
         DisposeSystemIndicators();
+        DisposeAudio();
 
         _foreground.ApplicationChanged -= ForegroundChanged;
         _foreground.Dispose();
@@ -329,7 +331,147 @@ public partial class MenuBarWindow : Window
     {
         LaunchSafely("ms-settings:powersleep");
     }
+
+    private AudioService? _audio;
+    private bool _updatingAudio;
+
+    private void InitializeAudio()
+    {
+        try
+        {
+            _audio = new AudioService();
+
+            _audio.AudioChanged += AudioChanged;
+
+            _audio.Connect();
+
+            UpdateAudio();
+        }
+        catch
+        {
+            VolumeButton.IsEnabled = false;
+        }
+    }
+
+    private void DisposeAudio()
+    {
+        if (_audio is null)
+            return;
+
+        _audio.AudioChanged -= AudioChanged;
+        _audio.Dispose();
+        _audio = null;
+    }
+
+    private void AudioChanged()
+    {
+        Dispatcher.InvokeAsync(UpdateAudio);
+    }
+
+    private void UpdateAudio()
+    {
+        if (_audio is null)
+            return;
+
+        try
+        {
+            _updatingAudio = true;
+
+            int volume = _audio.Volume;
+            bool muted = _audio.IsMuted;
+
+            VolumeSlider.IsEnabled = _audio.IsAvailable;
+            MuteButton.IsEnabled = _audio.IsAvailable;
+
+            VolumeSlider.Value = volume;
+
+            VolumeText.Text = muted
+                ? "Muted"
+                : $"{volume}%";
+
+            MuteButton.Content = muted
+                ? "Unmute"
+                : "Mute";
+
+            AudioDeviceText.Text = _audio.DeviceName;
+
+            VolumeIcon.Opacity =
+                muted || volume == 0 ? 0.45 : 1.0;
+
+            VolumeButton.ToolTip = muted
+                ? "Sound muted"
+                : $"Volume: {volume}%";
+        }
+        catch
+        {
+            VolumeText.Text = "Unavailable";
+        }
+        finally
+        {
+            _updatingAudio = false;
+        }
+    }
+
+    private void OpenVolumePanel(
+        object sender,
+        RoutedEventArgs e)
+    {
+        try
+        {
+            _audio?.Connect();
+
+            UpdateAudio();
+
+            VolumePopup.IsOpen = true;
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "AURA");
+        }
+    }
+
+    private void VolumeSlider_Changed(
+        object sender,
+        RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (_updatingAudio || _audio is null)
+            return;
+
+        try
+        {
+            _audio.SetVolume((int)e.NewValue);
+        }
+        catch
+        {
+            UpdateAudio();
+        }
+    }
+
+    private void ToggleMute(
+        object sender,
+        RoutedEventArgs e)
+    {
+        try
+        {
+            _audio?.ToggleMute();
+            UpdateAudio();
+        }
+        catch
+        {
+            UpdateAudio();
+        }
+    }
+
+    private void OpenSoundSettings(
+        object sender,
+        RoutedEventArgs e)
+    {
+        VolumePopup.IsOpen = false;
+
+        LaunchSafely("ms-settings:sound");
+    }
 }
+
 
 
 
