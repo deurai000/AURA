@@ -2,7 +2,7 @@
 
 All notable changes to AURA are documented here.
 
-## [0.4.0] - In Development
+## [0.4.0]
 
 ### Added
 
@@ -100,6 +100,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 
