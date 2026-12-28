@@ -25,5 +25,10 @@
     <Deterministic>true</Deterministic>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Resource Include="Assets/Icons/macOS/*.png" />
+  </ItemGroup>
+
 </Project>
+
 

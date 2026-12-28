@@ -134,8 +134,8 @@ Drop="DockItem_Drop">
                                 </TextBlock>
 
                                 <Image Source="{Binding Icon}"
-                                       Width="42"
-                                       Height="42"
+                                       Width="48"
+                                       Height="48"
                                        Stretch="Uniform"/>
                             </Grid>
                         </Button>
@@ -175,5 +175,6 @@ Drop="DockItem_Drop">
         </StackPanel>
     </Border>
 </Window>
+
 
 

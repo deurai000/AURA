@@ -43,8 +43,7 @@ public sealed class DockManager
             Name = item.Name,
             Target = item.Target,
             IconPath = item.IconPath,
-            Icon = IconService.GetIcon(
-                item.IconPath ?? item.Target)
+            Icon = ThemeIconService.GetIcon(item.Target, item.IconPath)
         });
     }
 
@@ -173,3 +172,4 @@ public sealed class DockManager
         });
     }
 }
+
