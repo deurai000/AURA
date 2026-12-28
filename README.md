@@ -165,6 +165,18 @@ Version 0.5.0 is under development.
 - Confirmation before shutdown or restart
 - No arbitrary command execution
 
+### v0.5.0 Performance Results
+
+Measured during a 60-second performance session:
+
+- Average CPU usage: 0.116%
+- Peak CPU usage: 2.903%
+- Average working memory: 113.16 MB
+- Peak working memory: 128.25 MB
+- Average private memory: 91.49 MB
+
+Further memory optimization is planned for v0.8.0.
+
 ## Installation
 
 Download the latest available build from:
@@ -292,6 +304,7 @@ Samir Rai
 
 AURA is an independent Windows customization project.
 It is not affiliated with Apple or Microsoft.
+
 
 
 

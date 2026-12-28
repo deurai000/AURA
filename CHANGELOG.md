@@ -2,7 +2,7 @@
 
 All notable changes to AURA are documented here.
 
-## [0.5.0] - In Development
+## [0.5.0] - 2026-12-29
 
 ### Spotlight
 
@@ -178,6 +178,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 
