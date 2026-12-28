@@ -69,6 +69,25 @@ application for Windows, built using C#, WPF and native Windows APIs.
 - Explicit resource cleanup
 - No Electron or browser-based runtime
 
+## Development Preview
+
+Version 0.5.0 is under development.
+
+### Smart Application Discovery
+
+- Asynchronous Start Menu application discovery
+- Current-user and system-wide application detection
+- Shared application catalog
+- Basic application search and ranking
+
+### Planned Features
+
+- Microsoft Store application discovery
+- Automatic macOS-inspired icon theming
+- Running application detection
+- Spotlight Search
+- Persistent icon caching
+
 ## Installation
 
 Download the latest available build from:
@@ -163,7 +182,7 @@ Performance varies according to hardware and system configuration.
 | v0.2.0 | Native icons and dynamic dock |
 | v0.3.0 | Customizable dock |
 | v0.4.0 | Menu bar and Control Center |
-| v0.5.0 | Spotlight Search |
+| v0.5.0 | Application discovery, icon theming and Spotlight Search |
 | v0.6.0 | Multi-monitor support and auto-hide |
 | v0.7.0 | Themes and settings |
 | v0.8.0 | Performance optimization |
@@ -196,3 +215,4 @@ Samir Rai
 
 AURA is an independent Windows customization project.
 It is not affiliated with Apple or Microsoft.
+

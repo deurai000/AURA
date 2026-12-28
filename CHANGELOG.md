@@ -2,6 +2,17 @@
 
 All notable changes to AURA are documented here.
 
+## [0.5.0] - In Development
+
+### Added
+
+- Shared application discovery architecture
+- Installed application data model
+- Start Menu application provider
+- Asynchronous application catalog
+- Basic application search
+- Application discovery testing project
+
 ## [0.4.0]
 
 ### Added
@@ -100,6 +111,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 
