@@ -269,6 +269,14 @@
 
                 </Button>
 
+<Button Content="⌕"
+        FontSize="20"
+        Foreground="White"
+        Background="Transparent"
+        BorderThickness="0"
+        Padding="8,0"
+        ToolTip="Spotlight Search"
+        Click="OpenSpotlight"/>
 <TextBlock x:Name="ClockText"
                            Foreground="White"
                            FontSize="12"
@@ -281,6 +289,7 @@
         </DockPanel>
     </Border>
 </Window>
+
 
 
 

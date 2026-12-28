@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Aura.Desktop.Applications.IconPacks;
+using System;
 using System.IO;
 using System.Windows.Media;
 using Aura.Desktop.Applications.Models;
@@ -11,6 +12,12 @@ public static class ApplicationIconEngine
     public static ImageSource GetIcon(
         InstalledApplication application)
     {
+        var importedIcon =
+            ImportedIconService.GetIcon(application);
+
+        if (importedIcon is not null)
+            return importedIcon;
+
         string? key =
             ApplicationIconMap.Resolve(application);
 
@@ -71,3 +78,4 @@ public static class ApplicationIconEngine
         });
     }
 }
+

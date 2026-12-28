@@ -135,6 +135,16 @@ Version 0.5.0 is under development.
 - Pinned-only dock rearrangement
 - Browser executable matching
 
+### Spotlight Search
+
+- Native floating application search interface
+- Automatic installed application discovery
+- Instant application name filtering
+- Keyboard navigation
+- Application icon integration
+- Launch applications directly from search
+- Reusable in-memory application catalog
+
 ## Installation
 
 Download the latest available build from:
@@ -262,6 +272,7 @@ Samir Rai
 
 AURA is an independent Windows customization project.
 It is not affiliated with Apple or Microsoft.
+
 
 
 

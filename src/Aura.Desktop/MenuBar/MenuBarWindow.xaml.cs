@@ -1,4 +1,5 @@
-﻿using System.Windows.Media;
+﻿using Aura.Desktop.Spotlight;
+using System.Windows.Media;
 using System.Net.NetworkInformation;
 using Microsoft.Win32;
 using Aura.Desktop.MenuBar.Services;
@@ -569,7 +570,36 @@ private void UpdateAudio()
             _appBar = null;
         }
     }
+
+    private SpotlightWindow? _spotlight;
+
+    private void OpenSpotlight(
+        object sender,
+        RoutedEventArgs e)
+    {
+        if (_spotlight is not null)
+        {
+            _spotlight.Activate();
+            return;
+        }
+
+        var window = new SpotlightWindow
+        {
+            Owner = this
+        };
+
+        _spotlight = window;
+
+        window.Closed += (_, _) =>
+        {
+            _spotlight = null;
+        };
+
+        window.Show();
+        window.Activate();
+    }
 }
+
 
 
 

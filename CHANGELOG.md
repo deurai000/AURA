@@ -4,6 +4,16 @@ All notable changes to AURA are documented here.
 
 ## [0.5.0] - In Development
 
+### Spotlight
+
+- Native Spotlight search interface
+- Application search and launching
+- Keyboard result navigation
+- Shared application icon engine
+- Menu bar search integration
+- Reusable application discovery catalog
+
+
 ### Added
 
 - Shared application discovery architecture
@@ -149,6 +159,7 @@ All notable changes to AURA are documented here.
 - Application shortcuts
 - Single-instance protection
 - Self-contained Windows publishing configuration
+
 
 
 
