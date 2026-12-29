@@ -181,7 +181,7 @@ Further memory optimization is planned for v0.8.0.
 
 Download the latest available build from:
 
-https://github.com/deurai000/AURA/releases
+https://github.com/incogniting/AURA/releases
 
 1. Download the Windows x64 portable ZIP.
 2. Extract the archive.
@@ -236,7 +236,7 @@ Visual Studio, the .NET SDK or development tools.
 
 Install the .NET 10 SDK and run:
 
-    git clone https://github.com/deurai000/AURA.git
+    git clone https://github.com/incogniting/AURA.git
     cd AURA
     dotnet restore
     dotnet build -c Release
